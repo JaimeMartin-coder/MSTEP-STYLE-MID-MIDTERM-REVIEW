@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology Midterm Review</title>
+<style>
+:root{color-scheme:light;--navy:#1f3a5f;--blue:#1d5fa8;--sky:#e9f1fa;--ink:#1a1f26;--mut:#586574;--line:#c9d3de;--bg:#eceff3;--card:#fff;--fs:18px;--lh:1.55;--ls:0em;--ok:#17744a;--gold:#f2c230}
+body.hc{--bg:#000;--card:#000;--ink:#fff;--mut:#ddd;--line:#fff;--sky:#00182e;--navy:#000;--blue:#7cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:var(--fs)/var(--lh) "Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif;letter-spacing:var(--ls);color:var(--ink);background:var(--bg)}
+body.fdys{font-family:"OpenDyslexic","Comic Sans MS","Comic Neue",Verdana,sans-serif}
+body.wide{--lh:2;--ls:.05em}
+body.bg1{--card:#fdf6e3}body.bg2{--card:#e3f1fb}body.bg3{--card:#e6f5e6}body.bg4{--card:#e9e9e9}
+button,select{font:inherit}button{cursor:pointer}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex-wrap:wrap}
+body.hc .top{border-bottom:2px solid #fff}
+.top h1{font-size:1rem;margin:0}.top small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.sp{flex:1}.qpos{font-weight:700}
+.hb{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:4px;padding:5px 10px;font-size:.8rem}
+.tools{background:#dde3ea;border-bottom:1px solid #b6c1cd;display:flex;gap:5px;padding:5px 12px;flex-wrap:wrap;align-items:center}
+.tl{display:flex;flex-direction:column;align-items:center;min-width:64px;background:#fff;border:1px solid #98a6b6;border-radius:4px;padding:3px 8px;font-size:.68rem;color:#1a1f26}
+.tl i{font-style:normal;font-size:1.1rem;line-height:1.1}.tl[aria-pressed=true]{background:var(--gold);border-color:#9a7600}
+body.hc .tools{background:#000;border-color:#fff}body.hc .tl{background:#000;color:#fff;border-color:#fff}body.hc .tl[aria-pressed=true]{background:#ff0;color:#000}
+.toolmsg{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--navy);max-width:480px}body.hc .toolmsg{color:#ff0}
+.spd{font-size:.8rem;display:flex;align-items:center;gap:4px}.spd select{padding:2px 4px}
+button:focus-visible,select:focus-visible,[data-hot]:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:12px 16px;display:grid;grid-template-columns:1.05fr 1fr;gap:12px;align-items:start}
+@media(max-width:880px){main{grid-template-columns:1fr}#stim{position:static!important;max-height:none!important}}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px}
+#stim{position:sticky;top:8px;max-height:calc(100vh - 150px);overflow:auto}
+.ph{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px;font-weight:700}
+.newinfo{background:#fff6d6;color:#3a3000;border:1px solid #d9b400;border-radius:4px;padding:4px 10px;font-size:.82rem;margin-bottom:8px}
+.lead{font-weight:600}
+.fg{margin:12px 0;border:1px solid var(--line);border-radius:4px;padding:8px;background:#fff;color:#1a1f26}.fg svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fgh{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;margin-bottom:4px}
+.enl{border:1px solid #98a6b6;background:#f4f6f9;color:#1a1f26;border-radius:4px;font-size:.72rem;padding:2px 8px}
+figcaption{font-size:.8rem;color:#444;margin-top:4px}
+body.hc .fg{background:#fff;border-color:#fff}
+table.dt{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9em;background:#fff;color:#1a1f26}.dt caption{text-align:left;font-weight:700;padding:4px 0;color:var(--ink)}
+.dt th,.dt td{border:1px solid #98a6b6;padding:6px 9px;text-align:left}.dt th{background:#dde8f4}
+.eq{background:var(--sky);border:1px solid var(--line);padding:10px 14px;border-radius:4px;font-size:1.05em;text-align:center}
+.fine{font-size:.82rem;color:var(--mut)}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.qn{background:var(--navy);color:#fff;border-radius:3px;min-width:34px;height:34px;display:grid;place-items:center;font-weight:700;padding:0 6px}
+body.hc .qn{border:1px solid #fff}
+.dir{font-size:.82rem;color:var(--mut);font-weight:700}
+.flag{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:4px 10px;font-size:.8rem}.flag.on{background:#fde68a;border-color:#b58900;color:#222}
+.q{font-weight:600;margin:6px 0 12px}.qx{font-weight:600;margin:12px 0 6px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:9px 12px;margin:8px 0}
+.opt:hover{border-color:var(--blue)}.opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--blue)}
+.opt.multi .l{border-radius:4px}.opt.sel{border-color:var(--blue);background:var(--sky)}.opt.sel .l{background:var(--blue);color:#fff}
+.opt .ot{flex:1}.opt.xed .ot{text-decoration:line-through;opacity:.5}.opt.xed{background:repeating-linear-gradient(135deg,transparent 0 8px,#0000000d 8px 16px)}
+body.hc .opt .l{color:var(--ink)}body.hc .opt.sel .l{color:#000}
+.cloze{line-height:2.6;margin:8px 0}.dd{font:inherit;padding:3px 6px;border:2px solid var(--blue);border-radius:4px;background:var(--card);color:var(--ink);margin:0 3px;max-width:100%}
+.mt{border-collapse:collapse;width:100%;margin:8px 0}.mt th,.mt td{border:1px solid var(--line);padding:7px;text-align:center}.mt td:first-child,.mt th:first-child{text-align:left}.mt th{background:var(--sky);font-size:.85rem}
+.rb{width:26px;height:26px;border-radius:50%;border:2px solid var(--blue);background:var(--card);padding:0}.rb.on{background:radial-gradient(var(--blue) 45%,transparent 50%)}
+.ord{list-style:none;padding:0;margin:0}.ord li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:6px;padding:6px 10px;margin:7px 0;background:var(--card);cursor:grab}
+.ord li.dragover,.slot.dragover{border-color:var(--blue);background:var(--sky)}
+.ord .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}.ord .t{flex:1}
+.ord button{border:1px solid var(--line);background:var(--sky);color:var(--ink);border-radius:4px;width:34px;height:34px}
+.dz{display:grid;gap:8px;margin:8px 0}.dzr{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:stretch}@media(max-width:520px){.dzr{grid-template-columns:1fr}}
+.dzl{background:var(--sky);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-weight:700;font-size:.9rem;display:flex;align-items:center}
+.slot{min-height:46px;border:2px dashed var(--blue);border-radius:6px;padding:6px 10px;display:flex;align-items:center;color:var(--mut);background:var(--card);width:100%;text-align:left}.slot.full{border-style:solid;color:var(--ink);background:var(--sky)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:2px solid var(--blue);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 10px;text-align:left;cursor:grab}.chip.pick{background:var(--gold);color:#222}
+.hotwrap .fg{margin:6px 0}[data-hot]{outline:none}body.hotitem [data-hot]{cursor:pointer}body.hotitem [data-hot]:hover{stroke:#1d5fa8;stroke-width:4}
+[data-hot].sel{stroke:#e07a00!important;stroke-width:6!important}[data-hot].sel:not(rect):not(path){fill-opacity:.9}
+.nh{pointer-events:none}
+.bt{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:10px 22px;font-weight:700}.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}.btn:disabled{opacity:.4;cursor:not-allowed}
+body.hc .btn{color:#000}body.hc .btn.ghost{color:var(--blue)}
+.nav{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 12px;display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:20}
+.nav button{width:30px;height:30px;border-radius:4px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:.7rem;font-weight:700;padding:0}
+.nav button.cur{border-color:var(--navy);background:var(--navy);color:#fff}.nav button.ans{background:var(--sky);border-color:var(--blue)}.nav button.flg{box-shadow:0 0 0 3px #f59e0b}
+.nav .gap{width:10px}.nav .rv{width:auto;padding:0 12px;font-size:.8rem}
+.hero{max-width:820px;margin:3vh auto;padding:0 16px}.hero h2{font-size:1.7rem;color:var(--navy);margin:.2em 0}body.hc .hero h2{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}.cards div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:.9rem}.cards b{display:block;color:var(--blue)}
+.sum{display:grid;gap:8px;margin:14px 0}.srow{display:grid;grid-template-columns:230px 1fr 70px;gap:10px;align-items:center;font-size:.9rem}.srow .b{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.srow .b i{display:block;height:100%;background:var(--blue)}@media(max-width:640px){.srow{grid-template-columns:1fr}}
+.grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.grid span{width:34px;height:34px;border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:.8rem;border:2px solid var(--line)}.grid .f{background:#d8f1e3;border-color:var(--ok)}.grid .p{background:#fff1c2;border-color:#b58900}.grid .z{background:#fbe0d6;border-color:#b4531b}
+.rvl{display:grid;gap:6px}.rvl button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px}.rvl .st{margin-left:auto;font-size:.8rem;font-weight:700}.rvl .no{color:#b4531b}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:80}.modal.on{display:grid}.modal>div{background:var(--card);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:18px 22px;border-radius:8px;max-height:88vh;overflow:auto}
+.modal.big>div{max-width:1100px}.modal h3{margin-top:0}
+.ro{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}.ro button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:4px 12px}.ro button[aria-pressed=true]{border-color:var(--blue);background:var(--sky);font-weight:700}
+.kt{border-collapse:collapse;width:100%;font-size:.78rem}.kt th,.kt td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}.kt th{background:var(--sky);position:sticky;top:0}
+.fw{position:fixed;z-index:70;background:#fff;color:#1a1f26;border:2px solid var(--navy);border-radius:6px;box-shadow:0 8px 28px #0006;width:min(720px,92vw);max-height:80vh;display:flex;flex-direction:column;resize:both;overflow:hidden}
+.fw .tb{background:var(--navy);color:#fff;padding:6px 10px;display:flex;justify-content:space-between;cursor:move;touch-action:none;user-select:none}.fw .tb button{background:transparent;border:1px solid #fff;color:#fff;border-radius:3px}
+.fw .bd{padding:10px;overflow:auto}.fw svg{width:100%;height:auto}
+.np{position:fixed;left:14px;bottom:60px;width:280px;background:#fffbe6;border:2px solid #b58900;border-radius:6px;z-index:55;display:none;color:#222}.np.on{display:block}.np b{display:block;background:#f2d96b;padding:3px 10px;font-size:.8rem}.np textarea{width:100%;height:120px;border:0;background:transparent;padding:8px;font:inherit;font-size:.9rem;resize:vertical}
+.ruler{position:fixed;left:0;right:0;height:44px;background:rgba(255,220,0,.28);border-block:2px solid #b58900;pointer-events:none;display:none;z-index:40}.ruler.on{display:block}
+mark.hl{background:#fff176;color:#000;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.tool-hi #qpane,body.tool-hi #stimc{cursor:text}body.tool-hi #stimc,body.tool-hi #qpane [data-hl]{touch-action:none;-webkit-user-select:none;user-select:none}body.tool-x .opt{cursor:crosshair}
+.gw{border-bottom:2px dotted var(--blue);cursor:help}
+#defpop{position:fixed;z-index:90;background:#fff;color:#1a1f26;border:2px solid var(--navy);border-radius:6px;padding:8px 12px;max-width:290px;box-shadow:0 6px 20px #0005;display:none;font-size:.9rem}#defpop.on{display:block}#defpop button{border:1px solid #98a6b6;background:#f4f6f9;border-radius:4px;margin-left:4px}
+.reading{background:#cfe8ff!important;color:#000!important;box-shadow:0 0 0 3px #cfe8ff;border-radius:3px}
+.resp{background:var(--sky);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}
+.lk{border-radius:4px;padding:6px 12px;margin:6px 0;font-weight:700;border:1px solid}.lk.ok{background:#d8f1e3;border-color:#17744a;color:#0d4a2d}.lk.part{background:#fff1c2;border-color:#b58900;color:#3a3000}.lk.bad{background:#fbe0d6;border-color:#b4531b;color:#6b2a08}
+.nav button.ok{background:#d8f1e3;border-color:#17744a;color:#0d4a2d}.nav button.bad{background:#fbe0d6;border-color:#b4531b;color:#6b2a08}
+.warn{background:#fff1c2;color:#3a3000;border:1px solid #b58900;border-radius:4px;padding:8px 12px;margin:10px 0}
+@media print{.top,.tools,.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div><h1>Biology · Semester 1 Midterm Review<small>MSTEP-style practice · not an official MSTEP test</small></h1></div>
+ <div class="sp"></div><div class="qpos" id="qpos"></div>
+ <button class="hb" id="bRO">Reading Options</button><button class="hb" id="bTeach">Teacher</button>
+</header>
+<div class="tools" role="toolbar" aria-label="Test tools">
+ <button class="tl" id="tPtr" aria-pressed="true"><i>↖</i>Pointer</button>
+ <button class="tl" id="tHi" aria-pressed="false"><i>🖍</i>Highlighter</button>
+ <button class="tl" id="tX" aria-pressed="false"><i>⊘</i>Cross-Off</button>
+ <button class="tl" id="tBig" aria-pressed="false"><i>🔍</i><span id="tBigL">Magnifier</span></button>
+ <button class="tl" id="tLine" aria-pressed="false"><i>📏</i>Line Guide</button>
+ <button class="tl" id="tNote" aria-pressed="false"><i>📝</i>Notepad</button>
+ <button class="tl" id="tRead" aria-pressed="false"><i>🔊</i>Read Aloud</button>
+ <label class="spd">Speed <select id="spd" aria-label="Read aloud speed"><option value="0.7">Slow</option><option value="1" selected>Normal</option><option value="1.3">Fast</option></select></label>
+ <button class="tl" id="tHc" aria-pressed="false"><i>◐</i>Contrast</button>
+ <button class="tl" id="tRef"><i>↻</i>Refresh</button>
+ <button class="tl" id="tHelp"><i>❓</i>Help</button>
+ <span class="toolmsg" id="toolMsg" role="status"></span>
+</div>
+<div class="ruler" id="ruler"></div>
+<div class="np" id="np"><b>Notepad (optional, this question)</b><textarea id="npt" aria-label="Notepad"></textarea></div>
+<div id="app"></div>
+<nav class="nav" id="nav" aria-label="Question navigator"></nav>
+<div id="defpop" role="dialog" aria-label="Definition"></div>
+<div class="modal" id="help"><div><h3>Test tools</h3><ul><li><b>Pointer</b>: choose answers and tap dotted words for a definition.</li><li><b>Highlighter</b>: turn it on, then tap a word or drag across words. Tap a highlight to remove it. Tap an answer to choose it.</li><li><b>Cross-Off</b>: click an answer you want to rule out. Click it again to bring it back.</li><li><b>Magnifier</b>: makes the whole page bigger (100%, 125%, 150%).</li><li><b>Line Guide</b>: a yellow bar that follows your pointer.</li><li><b>Notepad</b>: optional scratch space.</li><li><b>Read Aloud</b>: reads the page. The line being read is highlighted. Click a line to start from there. Choose a speed.</li><li><b>Enlarge</b>: opens a graphic in a window you can move by its title bar.</li><li><b>Flag</b>: marks a question to come back to. <b>Back / Next</b> and the number grid move you around.</li></ul><p class="fine">There is no feedback while you test. Your answers are not saved when you close this page.</p><button class="btn" id="hclose">Close</button></div></div>
+<div class="modal" id="ro"><div><h3>Reading Options</h3>
+ <b>Font</b><div class="ro" data-g="font"><button data-v="std" aria-pressed="true">Standard</button><button data-v="dys" aria-pressed="false">Dyslexia-friendly</button></div>
+ <b>Text size</b><div class="ro" data-g="size"><button data-v="16" aria-pressed="false">Small</button><button data-v="18" aria-pressed="true">Medium</button><button data-v="22" aria-pressed="false">Large</button><button data-v="26" aria-pressed="false">Extra large</button></div>
+ <b>Spacing</b><div class="ro" data-g="sp"><button data-v="n" aria-pressed="true">Normal</button><button data-v="w" aria-pressed="false">Wide</button></div>
+ <b>Background color</b><div class="ro" data-g="bg"><button data-v="0" aria-pressed="true">White</button><button data-v="1" aria-pressed="false">Cream</button><button data-v="2" aria-pressed="false">Light blue</button><button data-v="3" aria-pressed="false">Light green</button><button data-v="4" aria-pressed="false">Gray</button></div>
+ <p class="fine">Tap any dotted word in a passage for a plain-language definition.</p><button class="btn" id="roclose">Done</button></div></div>
+<div class="modal" id="pin"><div><h3>Teacher</h3><p>Enter the teacher PIN to see the answer key and item table.</p><input id="pinin" type="password" aria-label="Teacher PIN" autocomplete="off" style="font:inherit;padding:6px 10px"> <button class="btn" id="pinok">Open</button> <button class="btn ghost" id="pinno">Cancel</button><p id="pinmsg" class="fine" role="alert"></p></div></div>
+<div class="modal big" id="key"><div id="keyin"></div></div>
+<div class="modal" id="respwin"><div id="respin" style="max-width:900px"></div></div>
+<script>
+/* ---------- helpers & figures ---------- */
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const TB=(head,rows,cap)=>`<table class="dt">${cap?`<caption>${cap}</caption>`:''}<thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const FG=(title,svg,cap)=>`<figure class="fg"><div class="fgh"><b>${title}</b><button type="button" class="enl" aria-label="Enlarge ${title}">⤢ Enlarge</button></div>${svg}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const XR=(x,y)=>`<path class="nh" d="M${x-6} ${y-6}L${x+6} ${y+6}M${x+6} ${y-6}L${x-6} ${y+6}" stroke="#222" stroke-width="3" stroke-linecap="round"/>`;
+const SV=(vb,inner,label)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" font-family="Verdana,sans-serif" font-size="12">${inner}</svg>`;
+function svgCellQ(){return SV('0 0 320 200',`
+<rect x="20" y="30" width="280" height="140" rx="60" fill="#eef3f8" stroke="#222" stroke-width="2" data-hot="cyto"/>
+<ellipse cx="160" cy="100" rx="52" ry="36" fill="#eef3f8" stroke="none" data-hot="dna"/>
+<path class="nh" d="M122 100C130 72 168 70 184 92S170 128 150 118 118 96 150 88 196 104 176 118" fill="none" stroke="#222" stroke-width="3"/>
+${[[60,100],[75,75],[70,130],[245,95],[255,125],[238,72],[225,135]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#222" data-hot="ribo"/>`).join('')}
+<rect x="14" y="24" width="292" height="152" rx="66" fill="none" stroke="#222" stroke-width="7" data-hot="wall"/>
+<text x="160" y="16" text-anchor="middle">cell wall (outer layer)</text><text x="160" y="196" text-anchor="middle">Organism Q: cell model, no nucleus seen</text>`,'Cell model of Organism Q with a cell wall, no nucleus, a tangled strand, and small dots')}
+function svgMicro(){const c=(i,body)=>`<g transform="translate(${52+i*84} 62)">${body}</g>`;
+ const L=['A','B','C','D','E'];
+ const cells=[
+ c(0,`<circle r="36" fill="#f4f4f4" stroke="#333" stroke-width="2" data-hot="A"/><circle class="nh" r="16" fill="#cfd8e3" stroke="#333"/>${[[-5,-4],[4,3],[0,-8],[-6,6],[7,-5]].map(([x,y])=>`<circle class="nh" cx="${x}" cy="${y}" r="1.6" fill="#333"/>`).join('')}`),
+ c(1,`<circle r="36" fill="#f4f4f4" stroke="#333" stroke-width="2" data-hot="B"/><circle class="nh" r="19" fill="none" stroke="#333" stroke-dasharray="3 2"/>${XR(-7,-6)}${XR(6,-3)}${XR(-3,7)}${XR(8,8)}`),
+ c(2,`<circle r="36" fill="#f4f4f4" stroke="#333" stroke-width="2" data-hot="C"/>${XR(0,-18)}${XR(0,-6)}${XR(0,6)}${XR(0,18)}`),
+ c(3,`<ellipse rx="40" ry="32" fill="#f4f4f4" stroke="#333" stroke-width="2" data-hot="D"/>${XR(-24,-10)}${XR(-24,2)}${XR(-24,14)}${XR(24,-10)}${XR(24,2)}${XR(24,14)}`),
+ c(4,`<path d="M0 -26C-20 -34 -46 -24 -46 0S-20 34 0 26C20 34 46 24 46 0S20 -34 0 -26Z" fill="#f4f4f4" stroke="#333" stroke-width="2" data-hot="E"/><circle class="nh" cx="-24" r="13" fill="none" stroke="#333" stroke-dasharray="3 2"/><circle class="nh" cx="24" r="13" fill="none" stroke="#333" stroke-dasharray="3 2"/>${XR(-24,-4)}${XR(-24,6)}${XR(24,-4)}${XR(24,6)}`)];
+ return SV('0 0 440 130',cells.join('')+L.map((l,i)=>`<text x="${52+i*84}" y="124" text-anchor="middle" font-weight="700">${l}</text>`).join(''),'Five onion root tip cells labeled A to E, each in a different stage')}
+function svgRoot(){return SV('0 0 360 150',`<path d="M60 20H110V90Q110 130 85 138Q60 130 60 90Z" fill="#f3efe6" stroke="#222" stroke-width="2"/><path d="M85 20V60M85 60L70 80M85 70L100 88" stroke="#999"/><circle cx="85" cy="112" r="6" fill="none" stroke="#222"/><line x1="90" y1="108" x2="190" y2="48" stroke="#222" stroke-dasharray="4 3"/><line x1="90" y1="116" x2="190" y2="108" stroke="#222" stroke-dasharray="4 3"/><circle cx="270" cy="78" r="62" fill="#fafafa" stroke="#222" stroke-width="2"/>${[[240,60],[270,48],[300,64],[250,95],[285,92],[310,100],[262,74]].map(([x,y])=>`<rect x="${x-12}" y="${y-10}" width="24" height="20" rx="4" fill="#fff" stroke="#555"/>`).join('')}<text x="85" y="148" text-anchor="middle">root tip</text><text x="270" y="148" text-anchor="middle">under a microscope</text>`,'Onion root tip and a microscope view of its cells')}
+function svgEnz(){return SV('0 0 460 190',`
+<text x="90" y="14" text-anchor="middle" font-weight="700">Before</text><text x="350" y="14" text-anchor="middle" font-weight="700">After</text>
+<path d="M20 160V82Q20 62 40 62H78V82H112V62H150Q170 62 170 82V160Z" fill="#cfe0f3" stroke="#14375e" stroke-width="2"/>
+<rect x="80" y="26" width="30" height="22" fill="#f6c98d" stroke="#8a5a14" stroke-width="2"/>
+<path d="M95 52V60" stroke="#222" stroke-width="2" marker-end="url(#ar)"/>
+<text x="46" y="120" font-size="22" font-weight="700">X</text><text x="124" y="40" font-size="20" font-weight="700">Y</text><text x="94" y="104" font-size="20" font-weight="700" text-anchor="middle">Z</text>
+<path d="M94 94V86" stroke="#222" stroke-width="2"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker></defs>
+<path d="M280 160V82Q280 62 300 62H338V82H372V62H410Q430 62 430 82V160Z" fill="#cfe0f3" stroke="#14375e" stroke-width="2"/>
+<rect x="300" y="26" width="14" height="22" fill="#f6c98d" stroke="#8a5a14" stroke-width="2"/><rect x="372" y="26" width="14" height="22" fill="#f6c98d" stroke="#8a5a14" stroke-width="2"/>
+<text x="350" y="180" text-anchor="middle">two smaller pieces leave</text><text x="95" y="180" text-anchor="middle">X, Y, and Z are labeled</text>`,'Model: large shape X with a notch Z; small shape Y fits into the notch; afterward Y is two smaller pieces')}
+function svgLine(pts,xl,yl,xs,ymax,lab){const W=420,H=240,l=54,b=40,t=14,r=14,pw=W-l-r,ph=H-b-t;const X=i=>l+pw*i/(pts.length-1),Y=v=>t+ph*(1-v/ymax);
+ return SV(`0 0 ${W} ${H}`,`<rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="#fff" stroke="#888"/>${[0,.25,.5,.75,1].map(f=>`<line x1="${l}" x2="${l+pw}" y1="${t+ph*f}" y2="${t+ph*f}" stroke="#e1e5ea"/><text x="${l-6}" y="${t+ph*f+4}" text-anchor="end" font-size="10">${Math.round(ymax*(1-f))}</text>`).join('')}<polyline fill="none" stroke="#1d6fb8" stroke-width="3" points="${pts.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>${pts.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#1d6fb8"/><text x="${X(i)}" y="${H-b+16}" text-anchor="middle" font-size="10">${xs[i]}</text>`).join('')}<text x="${l+pw/2}" y="${H-4}" text-anchor="middle">${xl}</text><text transform="translate(13 ${t+ph/2}) rotate(-90)" text-anchor="middle">${yl}</text>`,lab)}
+function svgBars(vals,labs,ids,xl,yl,ymax,lab){const W=420,H=240,l=54,b=44,t=14,r=14,pw=W-l-r,ph=H-b-t,bw=pw/vals.length*.6;
+ return SV(`0 0 ${W} ${H}`,`<rect x="${l}" y="${t}" width="${pw}" height="${ph}" fill="#fff" stroke="#888"/>${[0,.25,.5,.75,1].map(f=>`<line x1="${l}" x2="${l+pw}" y1="${t+ph*f}" y2="${t+ph*f}" stroke="#e1e5ea"/><text x="${l-6}" y="${t+ph*f+4}" text-anchor="end" font-size="10">${Math.round(ymax*(1-f))}</text>`).join('')}${vals.map((v,i)=>{const x=l+pw/vals.length*(i+.5)-bw/2,h=ph*v/ymax;return `<rect x="${x}" y="${t+ph-h}" width="${bw}" height="${h}" fill="#9db9d8" stroke="#14375e" stroke-width="2" data-hot="${ids[i]}"/><text class="nh" x="${x+bw/2}" y="${H-b+16}" text-anchor="middle" font-size="11">${labs[i]}</text>`}).join('')}<text x="${l+pw/2}" y="${H-4}" text-anchor="middle">${xl}</text><text transform="translate(13 ${t+ph/2}) rotate(-90)" text-anchor="middle">${yl}</text>`,lab)}
+function svgDig(){const o=(id,d,x,y,n)=>`<path d="${d}" fill="#f2dede" stroke="#333" stroke-width="2" data-hot="${id}"/><text class="nh" x="${x}" y="${y}" font-size="11">${n}</text>`;
+ return SV('0 0 360 300',`
+${o('mouth','M150 14Q180 4 210 14Q215 34 180 38Q145 34 150 14Z',222,28,'mouth')}
+<path class="nh" d="M180 38V92" stroke="#333" stroke-width="9" fill="none"/><text class="nh" x="192" y="70" font-size="11">esophagus</text>
+${o('stomach','M168 92Q230 86 236 130Q236 168 190 166Q166 160 176 140Q150 120 168 92Z',244,130,'stomach')}
+${o('liver','M60 100Q120 90 160 108Q166 140 140 150Q90 156 62 134Q50 116 60 100Z',20,92,'liver')}
+${o('gb','M126 152Q140 150 142 164Q138 182 128 180Q118 170 126 152Z',64,176,'gallbladder')}
+${o('si','M120 190Q180 176 240 192Q260 214 236 226Q180 214 130 232Q108 244 130 256Q190 244 244 258Q260 272 236 284Q150 280 112 264Q90 232 120 190Z',252,246,'small intestine')}
+`,'Diagram of the digestive system with the mouth, stomach, liver, gallbladder, and small intestine')}
+function svgElodea(){return SV('0 0 420 190',`<rect x="10" y="150" width="400" height="6" fill="#bbb"/>${[0,10,20,30,40].map(c=>`<text x="${40+c*7.5}" y="172" font-size="10" text-anchor="middle">${c}</text>`).join('')}<text x="190" y="186" text-anchor="middle" font-size="11">distance from lamp (cm)</text>
+<circle cx="40" cy="84" r="16" fill="#fff3a8" stroke="#a08400" stroke-width="2"/><path d="M40 100V150" stroke="#555" stroke-width="4"/><text x="40" y="52" text-anchor="middle" font-size="11">lamp</text>
+<path d="M250 70H340V150H250Z" fill="#e8f4fb" stroke="#222" stroke-width="2"/><path d="M295 150V100M295 120L280 104M295 110L312 94" stroke="#2f7d3a" stroke-width="4" fill="none"/>${[[290,88],[300,76],[296,62],[308,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#14375e"/>`).join('')}<text x="295" y="60" text-anchor="middle" font-size="11">Elodea in water</text>`,'Elodea plant in a beaker at a measured distance from a lamp, with bubbles')}
+function svgAnimal(){return SV('0 0 340 220',`<ellipse cx="170" cy="110" rx="150" ry="95" fill="#f3f0e8" stroke="#222" stroke-width="3" data-hot="mem"/>
+<circle cx="170" cy="105" r="34" fill="#dfe6ee" stroke="#333" stroke-width="2" data-hot="nuc"/>
+<g data-hot="mito"><ellipse cx="82" cy="85" rx="28" ry="14" fill="#f6c98d" stroke="#8a5a14" stroke-width="2" transform="rotate(-20 82 85)"/><path class="nh" d="M60 88Q70 78 76 90T92 80" fill="none" stroke="#8a5a14"/></g>
+<g data-hot="mito2"><ellipse cx="256" cy="140" rx="28" ry="14" fill="#f6c98d" stroke="#8a5a14" stroke-width="2" transform="rotate(25 256 140)"/><path class="nh" d="M234 142Q244 132 250 144T266 136" fill="none" stroke="#8a5a14"/></g>
+<rect x="110" y="156" width="60" height="26" rx="10" fill="#e3d6f0" stroke="#4a3a66" stroke-width="2" data-hot="gol"/>
+<circle cx="250" cy="70" r="12" fill="#d9eed9" stroke="#2f6f2f" stroke-width="2" data-hot="vac"/>
+<text x="170" y="214" text-anchor="middle">Muscle cell model (parts not labeled)</text>`,'Muscle cell model with several unlabeled parts')}
+/* ---------- DCI wording, glossary ---------- */
+const DCIQ={
+ sys:['LS1.A','Systems of specialized cells within organisms help them perform the essential functions of life.'],
+ dna:['LS1.A','All cells contain genetic information in the form of DNA molecules.'],
+ hier:['LS1.A','Multicellular organisms have a hierarchical structural organization, in which any one system is made up of numerous parts and is itself a component of the next level.'],
+ feed:['LS1.A','Feedback mechanisms maintain a living system’s internal conditions within certain limits…'],
+ mit:['LS1.B','In multicellular organisms individual cells grow and then divide via a process called mitosis…'],
+ ps:['LS1.C','The process of photosynthesis converts light energy to stored chemical energy.'],
+ resp:['LS1.C','Cellular respiration is a chemical process in which the bonds of food molecules and oxygen molecules are broken…'],
+ sug:['LS1.C','The sugar molecules thus formed contain carbon, hydrogen, and oxygen…']};
+const SEPN=['','Asking Questions & Defining Problems','Developing & Using Models','Planning & Carrying Out Investigations','Analyzing & Interpreting Data','Using Mathematics & Computational Thinking','Constructing Explanations & Designing Solutions','Engaging in Argument from Evidence','Obtaining, Evaluating & Communicating Information'];
+const CCCN=['','Patterns','Cause and Effect','Scale, Proportion, and Quantity','Systems and System Models','Energy and Matter','Structure and Function','Stability and Change'];
+const GLOSS={prokaryote:'a living thing whose cell has no nucleus',eukaryote:'a living thing whose cells have a nucleus',nucleus:'the part of a cell that holds the DNA (in eukaryotes)',DNA:'the molecule that holds a cell’s genetic information',organism:'one living thing',homeostasis:'keeping the inside of an organism steady when conditions outside change',enzyme:'a protein that speeds up a chemical reaction',substrate:'the molecule an enzyme works on',product:'what is made at the end of a reaction','active site':'the notch on an enzyme where the substrate fits',protein:'a large molecule made of amino acids',mitosis:'when one cell divides into two identical cells',interphase:'the stage when a cell grows and copies its DNA',metaphase:'the stage when chromosomes line up in the middle',anaphase:'the stage when chromosomes are pulled apart',telophase:'the stage when two new nuclei form',prophase:'the stage when chromosomes become visible',chromosomes:'tightly coiled DNA',glucose:'a sugar that cells use for energy',ATP:'the molecule cells use to power their work',fermentation:'making a little ATP without oxygen',mitochondria:'the parts of a cell where most ATP is made',mitochondrion:'the part of a cell where most ATP is made',photosynthesis:'how plants use light to make glucose',bile:'a liquid from the liver that breaks fat into tiny drops',emulsify:'break into tiny drops','lactic acid':'a waste made when muscles use fermentation',evidence:'data or observations that support a claim',claim:'a statement that answers the question',reasoning:'the science idea that connects evidence to the claim',denature:'change shape so a protein can no longer work',monomer:'a small building block',variable:'something that can change in an investigation',control:'the setup that stays the same so you can compare'};
+/* ---------- clusters ---------- */
+const CL=[];
+/* 1 */
+CL.push({title:'Hot Spring Mystery',phen:'Cells living in a very hot spring',pe:'HS-LS1-1, HS-LS1-3',
+ parts:[
+ `<p class="lead">In Yellowstone National Park, a hot spring is 80 °C (176 °F). That is too hot for most living things. An orange slime grows in the water.</p>
+ <p>Scientists put some slime under a microscope. They saw <b>single cells</b>. Each cell had a cell wall. The scientists saw <b>no nucleus</b>. They named the cells <b>Organism Q</b>.</p>
+ <ul><li>The scientists want to know: Is Q alive?</li><li>What kind of cells does Q have?</li></ul>${FG('Figure 1. Cell model of Organism Q',svgCellQ(),'The dark dots and the tangled strand are structures the scientists saw inside the cell.')}`,
+ `<p class="lead">The scientists compared Q with the six kingdoms of life.</p>${TB(['Kingdom','Cell type','Cells','Where it lives'],[['Archaebacteria','prokaryote','one cell','extreme places (hot, salty, acidic)'],['Eubacteria','prokaryote','one cell','almost everywhere'],['Protista','eukaryote','mostly one cell','water and damp places'],['Fungi','eukaryote','mostly many cells','soil and decaying matter'],['Plantae','eukaryote','many cells','land and water'],['Animalia','eukaryote','many cells','land and water']],'Table 1. Features of the six kingdoms')}`,
+ `<p class="lead">The scientists next measured Q’s cells while the water slowly got hotter.</p>${TB(['Water temperature (°C)','Temperature inside Q’s cells (°C)','pH inside Q’s cells'],[['60','37','7.0'],['70','37','7.0'],['80','38','7.1']],'Table 2. Q’s cells as the water heats up')}<p class="fine">pH measures how acidic something is. A steady number means steady conditions.</p>`],
+ items:[
+ {t:'hot',p:0,q:'Q has genetic information. Click the place in Figure 1 where Q’s DNA most likely is.',svg:svgCellQ,a:['dna'],dq:'dna',sep:2,ccc:6,min:1,claim:'The student uses a model to locate DNA in a cell that has no nucleus.'},
+ {t:'mc',p:0,q:'Which claim is best supported by Figure 1?',o:['Q is a eukaryote because it has DNA.','Q is a prokaryote because its DNA is not inside a nucleus.','Q is a plant because it has a cell wall.','Q is an animal because it is made of one cell.'],a:1,dq:'dna',sep:7,ccc:6,min:1,claim:'The student chooses the claim that fits the model evidence.'},
+ {t:'dd',p:1,q:'Use Table 1 and Figure 1 to complete the sentences.',text:'Q has no nucleus, so it is a {0}. Q lives where it is extremely hot, so it most likely belongs to the kingdom {1}.',dd:[['prokaryote','eukaryote'],['Archaebacteria','Eubacteria','Protista']],a:[0,0],dq:'dna',sep:4,ccc:1,min:1,claim:'The student uses a table to classify an organism.'},
+ {t:'match',p:1,q:'Match each statement to the group it describes. Choose one answer in each row.',cols:['Prokaryote','Eukaryote'],rows:['Has DNA but no nucleus','Includes Fungi and Plantae','Includes Eubacteria','Has a nucleus that holds the DNA'],a:[0,1,0,1],dq:'dna',sep:2,ccc:6,min:2,claim:'The student sorts features by cell type using a table.'},
+ {t:'two',p:2,q:'Use Table 2.',parts:[{q:'Part A. Which characteristic of life do Q’s cells show?',o:['Reproduction','Homeostasis','Growth and development','Evolution'],a:1},{q:'Part B. Which observation is the best evidence for Part A?',o:['Q lives in water.','The inside of Q’s cells stayed about the same while the water got hotter.','Q makes orange slime.','Q’s cells have a cell wall.'],a:1}],dq:'feed',sep:4,ccc:7,min:2,claim:'The student identifies stability inside a living system and picks the data that show it.'},
+ {t:'cer',p:2,q:'Build an argument that Q is alive. Drag one statement into each box.',slots:['Claim','Evidence','Reasoning'],bank:['Q is alive.','Q is not alive because it is too small to see.','Q’s cells hold DNA and keep their inside conditions steady as the water heats up.','Q is orange.','Living things are made of cells and keep homeostasis, and Q does both.','Rocks in the spring are also hot.'],a:[0,2,4],pts:3,partial:true,dq:'sys',sep:7,ccc:7,min:3,claim:'The student builds a claim, evidence, reasoning argument from data.',sample:'Claim: Q is alive. Evidence: Q’s cells hold DNA and keep their inside conditions steady as the water heats up. Reasoning: Living things are made of cells and keep homeostasis, and Q does both.',rub:'1 point each for the correct claim, evidence, and reasoning.'}]});
+/* 2 */
+CL.push({title:'Growing Onion Roots',phen:'Why an onion root grows longest at its tip',pe:'HS-LS1-4',
+ parts:[
+ `<p class="lead">An onion root grows longer every day. Most of the growth happens at the <b>root tip</b>.</p><p>A student cut a very thin slice of root tip and looked at it under a microscope. The cells were in many different stages. The student wants to know how the root tip makes new cells.</p>${FG('Figure 1. Onion root tip',svgRoot())}<ul><li><b>Mitosis</b> is when one cell divides into two cells.</li><li>The cell cycle has these stages: interphase, prophase, metaphase, anaphase, and telophase.</li></ul>`,
+ `<p class="lead">The student photographed 100 root tip cells. Figure 2 shows five of them. The student counted every cell’s stage.</p>${FG('Figure 2. Five root tip cells',svgMicro(),'Each cell is in a different stage. X marks show chromosomes.')}${TB(['Stage','Cells counted'],[['Interphase','68'],['Prophase','14'],['Metaphase','7'],['Anaphase','4'],['Telophase','7']],'Table 1. Cells in each stage (100 cells)')}<p class="fine">One full cell cycle takes about 24 hours in onion root tips.</p>`,
+ `<p class="lead">Next, the student tested Drug X on root tips. Some roots grew in water (control). Other roots grew in Drug X. The student counted 100 cells from each group.</p>${TB(['Group','Cells in interphase','Cells in mitosis'],[['Control (water)','68','32'],['Drug X','97','3']],'Table 2. Effect of Drug X')}<p class="fine">Mitosis includes prophase, metaphase, anaphase, and telophase.</p>`],
+ items:[
+ {t:'ord',p:0,q:'Put the stages of the cell cycle in order. Start with the first stage at the top.',items:['Telophase','Prophase','Interphase','Anaphase','Metaphase'],a:[2,1,4,3,0],dq:'mit',sep:2,ccc:7,min:2,claim:'The student sequences the stages of the cell cycle.'},
+ {t:'dd',p:0,q:'Complete the sentences about mitosis.',text:'During mitosis, one cell divides to make {0} cells. The new cells have {1} genetic information.',dd:[['two','four','one'],['identical','different','half of the']],a:[0,0],dq:'mit',sep:6,ccc:2,min:1,claim:'The student explains the result of mitosis.'},
+ {t:'hot',p:1,q:'Click the cell in Figure 2 that is in <b>anaphase</b>.',svg:svgMicro,a:['D'],dq:'mit',sep:2,ccc:1,min:1,claim:'The student reads a model and recognizes a stage by its pattern.'},
+ {t:'mc',p:1,q:'Which conclusion is best supported by Table 1?',o:['Most root tip cells are in interphase.','Most root tip cells are in anaphase.','Prophase is the longest stage.','No cells are dividing.'],a:0,dq:'mit',sep:4,ccc:1,min:1,claim:'The student interprets a data table.'},
+ {t:'mc',p:1,q:'A cell cycle takes about 24 hours. Use Table 1. About how long does a cell spend in interphase?',o:['About 4 hours','About 8 hours','About 16 hours','About 24 hours'],a:2,dq:'mit',sep:5,ccc:3,min:2,claim:'The student uses a percentage to find time in a stage (68% of 24 h ≈ 16 h).'},
+ {t:'multi',p:2,n:2,q:'Which <b>TWO</b> statements are supported by Table 2?',o:['Drug X lowered the number of cells in mitosis.','Drug X caused more cells to be in anaphase.','More cells stayed in interphase with Drug X.','Drug X made the cells larger.','Drug X made the roots longer.'],a:[0,2],dq:'mit',sep:4,ccc:2,min:1,claim:'The student identifies two valid conclusions from a data table.'},
+ {t:'cer',p:2,q:'Build an argument about Drug X and tumor growth. Drag one statement into each box.',slots:['Claim','Evidence','Reasoning'],bank:['Drug X could slow the growth of a tumor.','Drug X will make tumors grow faster.','With Drug X, cells in mitosis dropped from 32 to 3 out of 100.','Roots in Drug X were green.','Mitosis makes the new cells that let tissue grow, so fewer dividing cells means fewer new cells.','Interphase makes the cell cycle shorter.'],a:[0,2,4],pts:3,partial:true,dq:'mit',sep:7,ccc:2,min:3,claim:'The student argues from data how stopping mitosis would affect growth.',sample:'Claim: Drug X could slow the growth of a tumor. Evidence: With Drug X, cells in mitosis dropped from 32 to 3 out of 100. Reasoning: Mitosis makes the new cells that let tissue grow, so fewer dividing cells means fewer new cells.',rub:'1 point each for the correct claim, evidence, and reasoning.'}]});
+/* 3 */
+CL.push({title:'The Gelatin That Would Not Set',phen:'Fresh pineapple stops gelatin from setting',pe:'HS-LS1-6',
+ parts:[
+ `<p class="lead">A cook stirred fresh pineapple into gelatin. The gelatin stayed runny. A cook who used <b>canned</b> pineapple got gelatin that set firm.</p><p>Gelatin is made of <b>protein</b>. A student thinks that something in fresh pineapple is working on the protein. The student drew a model of how an <b>enzyme</b> works.</p>${FG('Figure 1. Model of an enzyme at work',svgEnz(),'An enzyme is a protein that speeds up a reaction.')}`,
+ `<p class="lead">The student tested four cups. Each cup had the same amount of gelatin. The student added a different liquid to each cup and checked it the next day.</p>${TB(['Cup','Liquid added','Gelatin the next day'],[['1','Fresh pineapple juice','Runny'],['2','Canned pineapple juice','Firm'],['3','Fresh pineapple juice that was boiled first','Firm'],['4','Water','Firm']],'Table 1. Results of the gelatin test')}`,
+ `<p class="lead">The student then looked up how fast a pineapple enzyme works at different temperatures. These are model data.</p>${FG('Figure 2. Enzyme speed and temperature',svgLine([2,4,7,10,8,3,0.5,0],'Temperature (°C)','Reaction speed (units)',[10,20,30,40,50,60,70,80],12,'Line graph of enzyme speed rising to a peak at 40 degrees and then falling to zero by 80 degrees'))}`],
+ items:[
+ {t:'drag',p:0,q:'Use Figure 1. Drag a label to each part of the model.',slots:['X (the large shape)','Y (the small shape)','Z (the notch where Y fits)'],bank:['Enzyme','Substrate','Active site','Product'],a:[0,1,2],pts:1,dq:'sug',sep:2,ccc:6,min:2,claim:'The student labels a model of enzyme and substrate.'},
+ {t:'mc',p:0,q:'Which hypothesis best explains why fresh pineapple keeps gelatin runny?',o:['Fresh pineapple contains an enzyme that breaks down protein.','Fresh pineapple contains extra gelatin.','Fresh pineapple is too cold.','Fresh pineapple turns into water.'],a:0,dq:'sug',sep:6,ccc:2,min:1,claim:'The student proposes an explanation that uses the enzyme model.'},
+ {t:'match',p:1,q:'Which cups most likely had a working enzyme? Choose one answer in each row.',cols:['Working enzyme','No working enzyme'],rows:['Cup 1: Fresh pineapple juice','Cup 2: Canned pineapple juice','Cup 3: Boiled fresh pineapple juice','Cup 4: Water'],a:[0,1,1,1],dq:'sug',sep:4,ccc:2,min:2,claim:'The student infers enzyme activity from the results table.'},
+ {t:'two',p:1,q:'Use Table 1.',parts:[{q:'Part A. What most likely happened to the enzyme in Cup 3?',o:['Heat changed its shape so the substrate no longer fit.','Heat made more substrate.','Heat turned the enzyme into gelatin.','Heat made the enzyme bigger.'],a:0},{q:'Part B. Which result is the best evidence for Part A?',o:['Cup 1 stayed runny.','Cup 3 set firm, like canned pineapple.','Cup 4 had no juice.','Cup 2 had canned juice.'],a:1}],dq:'sug',sep:6,ccc:6,min:2,claim:'The student links heat, enzyme shape, and the data.'},
+ {t:'dd',p:2,q:'Use Figure 2 to complete the sentences.',text:'The enzyme works fastest at about {0}. Above that temperature, the reaction speed {1}.',dd:[['10 °C','40 °C','70 °C'],['gets lower','gets higher','stays the same']],a:[1,0],dq:'sug',sep:4,ccc:7,min:1,claim:'The student reads the peak and trend on a graph.'},
+ {t:'mc',p:2,q:'The student wants to test whether the enzyme works in a cold refrigerator. Which setup is best?',o:['Put one cup of fresh pineapple juice in the refrigerator and one at room temperature. Keep everything else the same.','Put fresh pineapple juice in the refrigerator and canned pineapple juice at room temperature.','Put only one cup in the refrigerator.','Put four cups in the refrigerator with different amounts of gelatin.'],a:0,dq:'sug',sep:3,ccc:2,min:1,claim:'The student chooses an investigation that changes only one variable.'}]});
+/* 4 */
+CL.push({title:'A Burger and a Missing Gallbladder',phen:'A patient with no gallbladder has trouble digesting fatty food',pe:'HS-LS1-2',
+ parts:[
+ `<p class="lead">Maya had her gallbladder removed. Now she feels sick after greasy foods. Her doctor says to eat smaller, low-fat meals.</p><p>Maya wants to know how her digestive <b>system</b> works and why one missing organ matters.</p>${FG('Figure 1. The digestive system',svgDig(),'Each organ has a job. Organs work together as a system.')}`,
+ `<p class="lead">Maya read how the body digests food. Each food needs a different enzyme.</p>${TB(['Food molecule','Enzyme','Where it works','Best pH'],[['Starch','Amylase','Mouth','7'],['Protein','Pepsin','Stomach','2'],['Fat (lipid)','Lipase','Small intestine','8']],'Table 1. Digestive enzymes')}<p><b>Bile</b> is made in the liver and stored in the gallbladder. Bile breaks large drops of fat into many tiny drops. Enzymes can only work on the surface of a drop.</p>`],
+ items:[
+ {t:'hot',p:0,q:'Click the organ in Figure 1 that stores bile.',svg:svgDig,a:['gb'],dq:'hier',sep:2,ccc:6,min:1,claim:'The student uses a model to locate an organ and its function.'},
+ {t:'dd',p:0,q:'Complete the sentences about levels of organization.',text:'The stomach is made of different tissues, so it is an {0}. It works with the liver and intestines in the digestive {1}.',dd:[['organ','cell','organism'],['system','tissue','molecule']],a:[0,0],dq:'hier',sep:2,ccc:4,min:1,claim:'The student places the stomach in the hierarchy of organization.'},
+ {t:'match',p:0,q:'Match each food molecule to the small building block it is broken down into. Choose one answer in each row.',cols:['Amino acids','Glucose (a sugar)','Fatty acids and glycerol'],rows:['Protein','Starch (a carbohydrate)','Fat (a lipid)'],a:[0,1,2],dq:'sug',sep:2,ccc:5,min:2,claim:'The student matches large molecules to their monomers.'},
+ {t:'mc',p:1,q:'Maya takes an antacid. It raises the pH in her stomach from 2 to 7. Use Table 1. What is most likely to happen?',o:['Pepsin will work more slowly, so protein digestion slows down.','Pepsin will work faster.','Lipase will start working in the stomach.','Amylase will digest the protein.'],a:0,dq:'hier',sep:6,ccc:2,min:1,claim:'The student predicts how a change in pH affects enzyme function.'},
+ {t:'multi',p:1,n:2,q:'Without a gallbladder, Maya has less bile. Which <b>TWO</b> statements explain her trouble with fatty foods?',o:['Fat stays in large drops.','Lipase can reach less of the fat’s surface.','Pepsin starts digesting fat.','Fat turns into starch.','The stomach makes more bile.'],a:[0,1],dq:'hier',sep:6,ccc:6,min:1,claim:'The student explains how structure (drop size) affects function (digestion).'},
+ {t:'ord',p:1,q:'Put the events in order to show how fat is digested. Start with the first event at the top.',items:['Lipase breaks fat into fatty acids and glycerol.','Fat enters the small intestine.','Bile breaks large fat drops into tiny drops.','Bile is released from the gallbladder.'],a:[1,3,2,0],dq:'hier',sep:2,ccc:2,min:2,claim:'The student orders a cause-and-effect chain of digestion.'}]});
+/* 5 */
+CL.push({title:'Bubbles on Elodea',phen:'A water plant makes bubbles faster when a lamp is closer',pe:'HS-LS1-5',
+ parts:[
+ `<p class="lead">A student put an <i>Elodea</i> plant in water under a lamp. Tiny bubbles rose from the leaves. The student moved the lamp farther away. The bubbles slowed down.</p><p>The student wrote down a model of what plants do with light:</p><div class="eq">carbon dioxide + water + <b>light energy</b> → glucose + oxygen</div>${FG('Figure 1. Investigation setup',svgElodea())}`,
+ `<p class="lead">The student counted bubbles for one minute at four distances. The student repeated each test three times and used the average.</p>${TB(['Distance from lamp (cm)','Bubbles per minute'],[['10','28'],['20','14'],['30','7'],['40','3']],'Table 1. Bubbles at different distances')}${FG('Figure 2. Average bubbles per minute',svgBars([28,14,7,3],['10','20','30','40'],['d10','d20','d30','d40'],'Distance from lamp (cm)','Bubbles per minute',30,'Bar graph of bubbles per minute at 10, 20, 30, and 40 centimeters'))}`,
+ `<p class="lead">The student wrote down a model for the energy changes in the plant.</p>${TB(['Starts as','Changes into'],[['light energy','chemical energy stored in glucose']],'Table 2. Energy in the model')}<p class="fine">Glucose is a sugar made of carbon, hydrogen, and oxygen.</p>`],
+ items:[
+ {t:'mc',p:0,q:'Use the model. Which gas most likely forms the bubbles?',o:['Oxygen','Carbon dioxide','Glucose','Water vapor'],a:0,dq:'ps',sep:2,ccc:5,min:1,claim:'The student uses a model to identify a product of photosynthesis.'},
+ {t:'dd',p:0,q:'Use the model to complete the sentences.',text:'In photosynthesis, the plant takes in carbon dioxide and {0}. The sugar it makes contains carbon, hydrogen, and {1}.',dd:[['water','oxygen','glucose'],['oxygen','nitrogen','iron']],a:[0,0],dq:'sug',sep:2,ccc:5,min:1,claim:'The student names the inputs and the elements in glucose.'},
+ {t:'hot',p:1,q:'Click the bar in Figure 2 that shows <b>half</b> as many bubbles as at 10 cm.',svg:()=>svgBars([28,14,7,3],['10','20','30','40'],['d10','d20','d30','d40'],'Distance from lamp (cm)','Bubbles per minute',30,'Bar graph'),a:['d20'],dq:'ps',sep:5,ccc:3,min:1,claim:'The student uses proportional reasoning on a graph.'},
+ {t:'mc',p:1,q:'Which statement best describes the pattern in Table 1?',o:['As the lamp gets farther away, the plant makes fewer bubbles.','As the lamp gets farther away, the plant makes more bubbles.','Distance does not change the bubbles.','The plant makes bubbles only at 20 cm.'],a:0,dq:'ps',sep:4,ccc:1,min:1,claim:'The student describes a pattern in data.'},
+ {t:'multi',p:1,n:2,q:'Which <b>TWO</b> changes would most likely make <i>Elodea</i> produce more bubbles?',o:['Move the lamp closer.','Use a brighter lamp at the same distance.','Put the plant in a dark closet.','Remove all the leaves.','Add black paper around the beaker.'],a:[0,1],dq:'ps',sep:3,ccc:2,min:1,claim:'The student predicts how changes in the input (light) affect the output.'},
+ {t:'cer',p:2,q:'Build an argument about light and photosynthesis. Drag one statement into each box.',slots:['Claim','Evidence','Reasoning'],bank:['More light makes Elodea do more photosynthesis.','Light has no effect on Elodea.','At 10 cm the plant made 28 bubbles per minute. At 40 cm it made only 3.','The beaker was made of glass.','Light energy is turned into chemical energy in glucose, so more light energy allows more glucose and oxygen to be made.','Plants cannot make glucose.'],a:[0,2,4],pts:3,partial:true,dq:'ps',sep:7,ccc:5,min:3,claim:'The student argues from data about energy input and product.',sample:'Claim: More light makes Elodea do more photosynthesis. Evidence: At 10 cm the plant made 28 bubbles per minute. At 40 cm it made only 3. Reasoning: Light energy is turned into chemical energy in glucose, so more light energy allows more glucose and oxygen to be made.',rub:'1 point each for the correct claim, evidence, and reasoning.'}]});
+/* 6 */
+CL.push({title:'Sprint or Marathon?',phen:'Sprinters get muscle burn but marathon runners can keep going',pe:'HS-LS1-7',
+ parts:[
+ `<p class="lead">Two runners finish a race. Sam ran a 100-meter sprint. Jo ran a marathon (42 kilometers).</p><p>After the sprint, Sam’s legs burn and Sam breathes hard. Jo’s legs feel tired but do not burn. Both runners’ muscle cells need <b>ATP</b> to keep working.</p>${FG('Figure 1. A muscle cell model',svgAnimal())}`,
+ `<p class="lead">Scientists measured two ways muscle cells make ATP.</p>${TB(['Process','Needs oxygen?','ATP from one glucose'],[['Cellular respiration','Yes','about 36–38'],['Fermentation','No','2']],'Table 1. Two ways to make ATP')}<p>Cellular respiration: <b>glucose + oxygen → carbon dioxide + water + ATP</b></p>`,
+ `<p class="lead">The scientists also measured lactic acid in the blood. Lactic acid builds up when muscle cells use fermentation.</p>${TB(['Runner','Before the race (mmol/L)','After the race (mmol/L)'],[['Sam (sprint)','1.0','10.0'],['Jo (marathon)','1.0','2.0']],'Table 2. Lactic acid in blood')}`],
+ items:[
+ {t:'hot',p:0,q:'Click the part of the muscle cell where most ATP is made.',svg:svgAnimal,a:['mito','mito2'],dq:'resp',sep:2,ccc:6,min:1,claim:'The student uses a model to identify where cellular respiration happens (mitochondria).'},
+ {t:'dd',p:1,q:'Use Table 1 to complete the sentences.',text:'Cellular respiration needs glucose and {0}. It makes {1} ATP than fermentation.',dd:[['oxygen','nitrogen','light'],['more','less','the same']],a:[0,0],dq:'resp',sep:2,ccc:5,min:1,claim:'The student uses a model and table for inputs and amount of ATP.'},
+ {t:'match',p:1,q:'Match each statement to the process. Choose one answer in each row.',cols:['Cellular respiration','Fermentation'],rows:['Uses oxygen','Makes about 36–38 ATP from one glucose','Makes about 2 ATP from one glucose','Can make lactic acid in muscles'],a:[0,0,1,1],dq:'resp',sep:4,ccc:5,min:2,claim:'The student sorts features of two processes.'},
+ {t:'mc',p:2,q:'Which claim best explains why Sam’s muscles burn after the sprint?',o:['Sam’s muscle cells used fermentation to make ATP quickly, and lactic acid built up.','Sam’s muscle cells stopped using glucose.','Sam’s muscle cells made too much oxygen.','Sam’s muscles made no ATP.'],a:0,dq:'resp',sep:6,ccc:2,min:1,claim:'The student explains an observation using the data.'},
+ {t:'two',p:2,q:'Use Table 2.',parts:[{q:'Part A. Which process did Jo’s muscle cells mostly use?',o:['Cellular respiration','Fermentation','Photosynthesis','Mitosis'],a:0},{q:'Part B. Which data best support Part A?',o:['Jo’s lactic acid went from 1.0 to only 2.0.','Sam’s lactic acid went up to 10.0.','Jo ran farther than Sam.','Both runners’ lactic acid started at 1.0.'],a:0}],dq:'resp',sep:4,ccc:5,min:2,claim:'The student picks the process and the data that support it.'},
+ {t:'cer',p:2,q:'Build an argument about the two runners. Drag one statement into each box.',slots:['Claim','Evidence','Reasoning'],bank:['Sam’s muscle cells relied more on fermentation than Jo’s did.','Jo’s muscle cells never made ATP.','Sam’s lactic acid rose to 10.0 and Jo’s rose only to 2.0.','Jo wore better shoes.','Fermentation makes lactic acid and only 2 ATP, while respiration uses oxygen to make about 36–38 ATP.','Lactic acid is made by photosynthesis.'],a:[0,2,4],pts:3,partial:true,dq:'resp',sep:7,ccc:5,min:3,claim:'The student argues from data how energy is released in cells.',sample:'Claim: Sam’s muscle cells relied more on fermentation than Jo’s did. Evidence: Sam’s lactic acid rose to 10.0 and Jo’s rose only to 2.0. Reasoning: Fermentation makes lactic acid and only 2 ATP, while respiration uses oxygen to make about 36–38 ATP.',rub:'1 point each for the correct claim, evidence, and reasoning.'}]});
+/* explanation + tiny reteach for each question, in order of ALL (cluster 1 to 6) */
+const EXPL=[
+['All cells have DNA. Q has no nucleus, so its DNA is not inside a nucleus. It floats as a tangled strand in the middle of the cell.','Prokaryote = no nucleus, DNA loose in the cell. Eukaryote = DNA inside a nucleus.'],
+['Figure 1 shows DNA but no nucleus. Cells whose DNA is not inside a nucleus are prokaryotes. A cell wall alone does not make something a plant.','Ask one question: is the DNA inside a nucleus? Yes = eukaryote. No = prokaryote.'],
+['No nucleus means prokaryote. In Table 1 the only prokaryote kingdoms are Archaebacteria and Eubacteria. Q lives in extreme heat, which matches Archaebacteria.','Archaebacteria live in extreme places (hot, salty, acidic). Eubacteria live almost everywhere.'],
+['Prokaryotes have DNA but no nucleus, and Eubacteria are prokaryotes. Eukaryotes (Protista, Fungi, Plantae, Animalia) have a nucleus that holds the DNA.','Only the two bacteria kingdoms are prokaryotes. Every other kingdom is eukaryote.'],
+['Table 2: the outside got hotter (60 to 80 °C) but the inside of the cells stayed about 37 °C and pH 7. Keeping the inside steady when the outside changes is homeostasis.','Homeostasis = keeping the inside steady. In data, look for a number that stays steady while another changes.'],
+['A strong argument has a claim (the answer), evidence (data), and reasoning (the science idea that connects them). Here: Q is alive; its cells hold DNA and stay steady as the water heats up; living things are made of cells and keep homeostasis.','C-E-R: Claim = answer. Evidence = data you can point to. Reasoning = the science rule that links them.'],
+['Interphase comes first (the cell grows and copies its DNA), then prophase, metaphase, anaphase, and telophase.','Memory hook: I-P-M-A-T (Interphase, Prophase, Metaphase, Anaphase, Telophase).'],
+['Mitosis makes two new cells with the same genetic information as the original.','Mitosis = 1 cell becomes 2 identical cells. It is used for growth and repair.'],
+['In anaphase the chromosomes are pulled to opposite ends of the cell. Cell D shows two groups at opposite ends.','Metaphase = lined up in the middle (C). Anaphase = pulled apart (D). Telophase = two new nuclei forming (E).'],
+['In Table 1, 68 of 100 cells are in interphase, more than any other stage.','In a table, the biggest number shows the most common group.'],
+['68 out of 100 cells are in interphase, so a cell spends about 68% of its cycle there. 0.68 × 24 hours ≈ 16 hours.','Share of cells in a stage ≈ share of time in that stage. Multiply the percent by the total time.'],
+['Table 2 shows mitosis fell from 32 to 3 cells, and interphase rose from 68 to 97. The table does not show cell size, anaphase counts, or root length.','Only pick statements the numbers in the table directly show.'],
+['Claim: Drug X could slow tumor growth. Evidence: cells in mitosis fell from 32 to 3 out of 100. Reasoning: mitosis makes new cells for growth, so fewer dividing cells means fewer new cells.','Link evidence to the claim with a science idea: mitosis is how tissue gets new cells.'],
+['X is the large enzyme, Y is the small substrate that fits into the notch, and Z is the notch, called the active site.','Enzyme = protein helper. Substrate = what it works on. Active site = the notch where the substrate fits.'],
+['An enzyme in fresh pineapple breaks down protein, so the gelatin (a protein) cannot set.','Enzymes speed up reactions. This one cuts protein into smaller pieces.'],
+['Only Cup 1 (fresh juice) has a working enzyme. Canned and boiled juice were heated, and water has no enzyme.','Heat changes an enzyme’s shape and stops it. Water is the control cup.'],
+['Heat changed the enzyme’s shape, so the substrate no longer fit. Cup 3 set firm just like canned juice, which is the evidence.','Shape matters: a different shape means the substrate does not fit, so no reaction.'],
+['On Figure 2, the highest point is at 40 °C. Past 40 °C the line goes down, so the speed gets lower.','Fastest = highest point on the line. “Above” means follow the line to the right.'],
+['A fair test changes only one thing (temperature) and keeps everything else the same.','Fair test: change one variable, keep the rest the same.'],
+['Bile is made in the liver and stored in the gallbladder.','Liver makes bile. Gallbladder stores it. It is released into the small intestine to break up fat.'],
+['The stomach is made of tissues working together, so it is an organ. Organs working together form an organ system, here the digestive system.','Cell → tissue → organ → organ system → organism.'],
+['Proteins break into amino acids, starch (a carbohydrate) into glucose, and fats into fatty acids and glycerol.','Big molecule → building blocks: protein → amino acids, carbohydrate → sugars, fat → fatty acids and glycerol.'],
+['Table 1: pepsin works best at pH 2. At pH 7 it works more slowly, so protein digestion slows down.','Each enzyme has a best pH. Away from it, the enzyme works slower.'],
+['Without bile, fat stays in large drops. Enzymes work on the surface of a drop, so lipase can reach less fat and digestion is harder.','Bile breaks fat into tiny drops = more surface for lipase.'],
+['Fat enters the small intestine, bile is released from the gallbladder, bile breaks big drops into tiny drops, then lipase breaks the fat down.','Order: fat arrives → bile released → drops broken up → lipase digests.'],
+['In the model, the products are glucose and oxygen. Bubbles of gas are oxygen.','Photosynthesis: CO₂ + water + light → glucose + oxygen.'],
+['Plants take in carbon dioxide and water. Glucose is made of carbon, hydrogen, and oxygen.','Inputs: carbon dioxide and water. Glucose contains C, H, and O.'],
+['10 cm had 28 bubbles. Half of 28 is 14, which is the 20 cm bar.','“Half” means divide by 2. 28 ÷ 2 = 14.'],
+['Table 1: as distance goes 10, 20, 30, 40 cm, bubbles go 28, 14, 7, 3. Farther lamp = fewer bubbles.','Describe a pattern with both variables: as one goes up, the other goes down.'],
+['A closer or brighter lamp gives more light energy, so more photosynthesis and more oxygen bubbles.','More light energy in = more glucose and oxygen out.'],
+['Claim: more light means more photosynthesis. Evidence: 28 bubbles at 10 cm vs 3 at 40 cm. Reasoning: light energy is turned into chemical energy in glucose, so more light allows more to be made.','Evidence is a number from the data. Reasoning is the science rule.'],
+['Mitochondria make most of the cell’s ATP. Either mitochondrion in the model counts.','Mitochondria = powerhouse. Most ATP is made there.'],
+['Cellular respiration needs glucose and oxygen, and makes about 36–38 ATP, much more than fermentation (2).','Respiration: glucose + oxygen → CO₂ + water + lots of ATP.'],
+['Respiration uses oxygen and makes about 36–38 ATP. Fermentation makes about 2 ATP and can make lactic acid.','Oxygen → respiration, lots of ATP. No oxygen → fermentation, 2 ATP, lactic acid.'],
+['In a sprint, muscle cells use fermentation to make ATP fast. That makes lactic acid, which builds up and causes the burn.','Fermentation = fast but small ATP, plus lactic acid.'],
+['Jo’s lactic acid only rose from 1.0 to 2.0, so Jo’s cells mostly used cellular respiration, which does not build up lactic acid.','Little lactic acid = mostly cellular respiration.'],
+['Claim: Sam used more fermentation. Evidence: Sam’s lactic acid rose to 10.0, Jo’s only to 2.0. Reasoning: fermentation makes lactic acid and only 2 ATP; respiration uses oxygen to make 36–38.','Claim, then a number as evidence, then the science rule as reasoning.']];
+/* ---------- engine ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ALL=[];CL.forEach((c,ci)=>c.items.forEach((it,k)=>{it.ci=ci;it.k=k;it.n=ALL.length;it.gn=it.n;it.pts=it.pts||1;ALL.push(it)}));
+let ITEMS=ALL.slice();
+ALL.forEach(it=>{[it.why,it.re]=EXPL[it.gn]});
+const FORMS=[{name:'Form 1',topic:'Cells and cell division',cl:[0,1]},{name:'Form 2',topic:'Enzymes and digestion',cl:[2,3]},{name:'Form 3',topic:'Energy: photosynthesis and respiration',cl:[4,5]}];
+let FORM=FORMS[0].cl,FIDX=0;const LIMIT_MS=45*60*1000;let tmr=null;
+const CLN=ci=>S.scr==='start'?ci+1:FORM.indexOf(ci)+1;
+/* fixed (not random) answer order, rotated once so keys are spread across A-D; same order every attempt */
+const rot=(o,r)=>o.slice(r).concat(o.slice(0,r));
+ALL.forEach(it=>{const f=(o,r)=>({o:rot(o,r%o.length),r:r%o.length});
+ if(it.t==='mc'||it.t==='multi'){const x=f(it.o,it.n*3+1);it.o=x.o;const L=it.o.length;it.a=Array.isArray(it.a)?it.a.map(v=>(v-x.r+L)%L).sort((p,q)=>p-q):(it.a-x.r+L)%L}
+ if(it.t==='two')it.parts.forEach((p,j)=>{const x=f(p.o,it.n*3+1+j*2);p.o=x.o;p.a=(p.a-x.r+p.o.length)%p.o.length})});
+let N=ITEMS.length;const L='ABCDEF';
+const S={scr:'start',i:0,ans:[],fl:{},hl:{},cross:{},notes:{},tool:'ptr',zoom:0,read:false,pick:null,tOK:false,resp:false,rseq:0,locked:false,rev:{},pinCb:null,mode:'practice',chk:{}};
+const TYPE={mc:'Choose one answer.',multi:'Select the correct answers.',dd:'Use the drop-down menus.',match:'Choose one answer in each row.',hot:'Click the correct place in the graphic.',two:'Answer both parts.',ord:'Drag the steps, or use the arrows, to put them in order.',drag:'Drag each statement into a box.',cer:'Click to Respond, then drag one statement into each box.'};
+function fresh(it){switch(it.t){case 'mc':case 'hot':return null;case 'multi':return [];case 'dd':return it.dd.map(()=>null);case 'match':return it.rows.map(()=>null);case 'two':return [null,null];case 'ord':return{p:it.items.map((_,i)=>i),m:false};case 'drag':case 'cer':return it.slots.map(()=>null)}}
+function setForm(k){FIDX=k;FORM=FORMS[k].cl;ITEMS=ALL.filter(i=>FORM.includes(i.ci));ITEMS.forEach((it,i)=>it.n=i);N=ITEMS.length;S.ans=ITEMS.map(fresh);S.fl={};S.hl={};S.cross={};S.notes={};S.resp=false;S.pick=null;S.locked=false;S.rev={};S.chk={}}
+setForm(0);
+function answered(i){const it=ITEMS[i],a=S.ans[i];switch(it.t){case 'mc':case 'hot':return a!==null;case 'multi':return a.length>0;case 'ord':return a.m;default:return a.some(x=>x!==null)}}
+function pts(i){const it=ITEMS[i],a=S.ans[i],k=it.a;switch(it.t){
+ case 'mc':return a===k?1:0;
+ case 'multi':return a.length===k.length&&k.every(x=>a.includes(x))?1:0;
+ case 'dd':case 'match':return a.every((x,j)=>x===k[j])?1:0;
+ case 'two':return a.every((x,j)=>x===it.parts[j].a)?1:0;
+ case 'hot':return k.includes(a)?1:0;
+ case 'ord':return a.p.every((x,j)=>x===k[j])?1:0;
+ case 'drag':case 'cer':{const c=a.filter((x,j)=>x===k[j]).length;return it.partial?c:(c===k.length?it.pts:0)}}}
+function keyText(it){const k=it.a;switch(it.t){
+ case 'mc':return L[k]+'. '+it.o[k];case 'multi':return k.map(x=>L[x]+'. '+it.o[x]).join(' | ');
+ case 'dd':return it.text.replace(/\{(\d)\}/g,(m,n)=>'['+it.dd[n][k[n]]+']');
+ case 'match':return it.rows.map((r,j)=>r+' → '+it.cols[k[j]]).join(' | ');
+ case 'hot':return k.map(x=>HOTN[x]||x).join(' or ');case 'two':return it.parts.map((p,j)=>'Part '+'AB'[j]+': '+L[p.a]+'. '+p.o[p.a]).join(' | ');
+ case 'ord':return k.map(x=>it.items[x]).join(' → ');
+ case 'drag':case 'cer':return it.slots.map((s,j)=>s+': '+it.bank[k[j]]).join(' | ')}}
+const HOTN={dna:'the tangled strand in the middle of the cell (nucleoid region)',D:'Cell D (anaphase)',gb:'gallbladder',d20:'the 20 cm bar',mito:'a mitochondrion',mito2:'a mitochondrion'};
+const hsh=t=>{let x=5381;for(const c of t)x=((x<<5)+x+c.charCodeAt(0))|0;return x};const PIN_HASH=2020435721; /* PIN: bio2026 */
+/* ---------- rendering ---------- */
+function stimHtml(it){const c=CL[it.ci];return `<p class="ph">Stimulus · Cluster ${CLN(it.ci)}: ${c.title} · Part ${it.p+1} of ${c.parts.length}</p>${it.p>0?'<div class="newinfo">New information was added for the next questions.</div>':''}<div id="stimc" data-hl>${c.parts[it.p]}</div>`}
+function optBtns(it,sel,multi,cr,pre){return it.o.map((x,n)=>{const on=multi?sel.includes(n):sel===n;return `<button type="button" class="opt${multi?' multi':''}${on?' sel':''}${cr&&cr[n]?' xed':''}" data-act="opt" data-n="${n}" data-pre="${pre||''}" role="${multi?'checkbox':'radio'}" aria-checked="${on}"><span class="l">${L[n]}</span><span class="ot" id="o${pre||''}${n}" data-hl>${x}</span></button>`}).join('')}
+function ddHtml(it,a){let h=it.text.replace(/\{(\d)\}/g,(m,n)=>`<select class="dd" data-act="dd" data-n="${n}" aria-label="Choice ${+n+1}"><option value="">Select…</option>${it.dd[n].map((o,j)=>`<option value="${j}"${a[n]===j?' selected':''}>${o}</option>`).join('')}</select>`);return `<div class="cloze" id="qcl" data-hl>${h}</div>`}
+function matchHtml(it,a){return `<table class="mt"><thead><tr><th></th>${it.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${it.rows.map((r,j)=>`<tr><td>${r}</td>${it.cols.map((c,m)=>`<td><button type="button" class="rb${a[j]===m?' on':''}" data-act="mt" data-r="${j}" data-c="${m}" role="radio" aria-checked="${a[j]===m}" aria-label="${r}: ${c}"></button></td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function ordHtml(it,a){return `<ol class="ord">${a.p.map((x,pos)=>`<li draggable="true" data-act="ordli" data-pos="${pos}"><span class="n">${pos+1}</span><span class="t">${it.items[x]}</span><button type="button" data-act="up" data-pos="${pos}" aria-label="Move up" ${pos===0?'disabled':''}>▲</button><button type="button" data-act="dn" data-pos="${pos}" aria-label="Move down" ${pos===a.p.length-1?'disabled':''}>▼</button></li>`).join('')}</ol>`}
+function dragHtml(it,a,ro){const used=a.filter(x=>x!==null);return `<div class="dz">${it.slots.map((s,j)=>`<div class="dzr"><div class="dzl">${s}</div><button type="button" class="slot${a[j]!==null?' full':''}" data-act="slot" data-s="${j}">${a[j]!==null?it.bank[a[j]]:(ro?'(empty)':'Drop a statement here')}</button></div>`).join('')}</div>${ro?'':`<div class="bank" aria-label="Statements to drag">${it.bank.map((b,n)=>used.includes(n)?'':`<button type="button" class="chip${S.pick===n?' pick':''}" draggable="true" data-act="chip" data-c="${n}">${b}</button>`).join('')}</div><p class="fine">Drag a statement into a box, or click a statement and then click a box. Click a filled box to put its statement back.</p>`}`}
+function bodyHtml(it,a){switch(it.t){
+ case 'mc':return optBtns(it,a,false,S.cross[it.n]);
+ case 'multi':return `<p class="fine">Select exactly ${it.n}. ${a.length} selected.</p>`+optBtns(it,a,true,S.cross[it.n]);
+ case 'dd':return ddHtml(it,a);case 'match':return matchHtml(it,a);case 'ord':return ordHtml(it,a);case 'drag':return dragHtml(it,a);
+ case 'hot':return `<div class="hotwrap">${FG('Click a part of the graphic',it.svg())}<p class="fine">${a?'You chose a place. Click another place to change it.':'No place chosen yet.'}</p></div>`;
+ case 'two':return it.parts.map((p,j)=>`<div class="qx" id="qx${j}" data-hl>${p.q}</div>${optBtns({o:p.o},a[j],false,S.cross[it.n+'_'+j],'p'+j+'_')}`.replace(/data-act="opt"/g,`data-act="opt" data-part="${j}"`)).join('');
+ case 'cer':return `<div class="resp">${dragHtml(it,a,true)}<div class="bt"><button type="button" class="btn" id="bResp">Click to Respond</button><span class="fine">Opens a larger window. Up to 3 points.</span></div></div>`}}
+function lockBanner(it){const p=pts(it.n);return p===it.pts?`<div class="lk ok">✓ Correct (${p} of ${it.pts})</div>`:p>0?`<div class="lk part">Partly correct (${p} of ${it.pts} points). Your answer is locked.</div>`:`<div class="lk bad">✗ Not correct (0 of ${it.pts}). Your answer is locked and cannot be changed.</div>`}
+function revealHtml(it){return S.rev[it.n]?`<div class="resp"><b>Teacher key</b><br>${keyText(it)}${it.sample?`<br><i>Sample response:</i> ${it.sample}`:''}<br><span class="fine">${it.claim}</span></div>`:(pts(it.n)<it.pts?`<div class="bt"><button type="button" class="btn ghost" id="bWhy">Teacher: show correct answer</button></div>`:'')}
+function fbHtml(it){const p=pts(it.n);return `<div class="resp fbk" id="fbk">${p<it.pts?`<p><b>Correct answer:</b> ${keyText(it)}</p>`:''}<p><b>Why:</b> ${it.why}</p><p><b>Quick reteach:</b> ${it.re}</p></div>`}
+function qHtml(it){const i=it.n,a=S.ans[i];return `<div class="qh"><span class="qn">${i+1}</span><span class="dir">${TYPE[it.t]}${it.pts>1?` · ${it.pts} points`:''}</span><button type="button" class="flag${S.fl[i]?' on':''}" data-act="flag" aria-pressed="${!!S.fl[i]}">⚑ ${S.fl[i]?'Flagged':'Flag for review'}</button></div>${(S.locked||S.chk[i])?lockBanner(it):''}<div class="q" id="qtext" data-hl>${it.q}</div><div${(S.locked||S.chk[i])?' inert':''}>${bodyHtml(it,a)}</div>${S.locked?(S.mode==='practice'?fbHtml(it):revealHtml(it)):S.chk[i]?fbHtml(it):''}<div class="bt">${i>0?'<button type="button" class="btn ghost" data-act="back">◀ Back</button>':''}${(S.mode==='practice'&&!S.locked&&!S.chk[i])?`<button type="button" class="btn" id="bChk" ${answered(i)?'':'disabled'}>Check answer</button>`:''}<button type="button" class="btn" data-act="next" ${(S.mode==='practice'&&!S.locked&&!S.chk[i])?'disabled':''}>${i===N-1?'Review ▶':'Next ▶'}</button></div>`}
+function paintQ(){const it=ITEMS[S.i];$('#qpane').innerHTML=qHtml(it);afterPaint();if(S.resp&&it.t==='cer')paintResp();markHot();navPaint()}
+function paintResp(){const it=ITEMS[S.i];$('#respin').innerHTML=`<h3>Question ${S.i+1} · Build your argument</h3><p class="q">${it.q}</p>${dragHtml(it,S.ans[S.i])}<button class="btn" id="respdone">Done</button>`;$('#respwin').classList.add('on')}
+function showQ(i,keepStim){S.i=i;S.scr='q';S.pick=null;const it=ITEMS[i];document.body.classList.toggle('hotitem',it.t==='hot');
+ $('#qpos').textContent=`Question ${i+1} of ${N}`;
+ const sameStim=keepStim&&$('#stim')&&$('#stim').dataset.k===it.ci+'_'+it.p;
+ if(!$('#qpane')||!sameStim){$('#app').innerHTML=`<main><section class="pane" id="stim" data-k="${it.ci}_${it.p}" aria-label="Stimulus">${stimHtml(it)}</section><section class="pane" id="qpane" aria-live="polite"></section></main>`}
+ else $('#stim').dataset.k=it.ci+'_'+it.p;
+ $('#npt').value=S.notes[i]||'';paintQ();if(!sameStim)afterStim();window.scrollTo(0,0);if(S.read)readFrom(0)}
+function go(i){if(i<0)return;if(i>=N){return S.locked?showDone():showReview()}showQ(i,true)}
+function navPaint(){let h='';ITEMS.forEach((it,i)=>{if(i>0&&it.ci!==ITEMS[i-1].ci)h+='<span class="gap"></span>';h+=`<button type="button" class="${S.scr==='q'&&i===S.i?'cur':(S.locked||S.chk[i])?(pts(i)===it.pts?'ok':'bad'):answered(i)?'ans':''}${S.fl[i]?' flg':''}" data-act="grid" data-i="${i}" aria-label="Question ${i+1}${answered(i)?', answered':', not answered'}${S.fl[i]?', flagged':''}" title="Cluster ${CLN(it.ci)}">${i+1}</button>`});h+=`<button type="button" class="rv${S.scr==='rev'?' cur':''}" data-act="review">Review</button>`;$('#nav').innerHTML=h}
+function showReview(){S.scr='rev';$('#qpos').textContent='Review';const un=ITEMS.filter((_,i)=>!answered(i)).length,fl=Object.keys(S.fl).filter(k=>S.fl[k]).length;
+ $('#app').innerHTML=`<div class="hero"><h2>Review your answers</h2><p>${N-un} of ${N} questions answered${fl?` · ${fl} flagged`:''}. Click a question to go back to it.</p><div class="rvl">${ITEMS.map((it,i)=>`<button type="button" data-act="grid" data-i="${i}"><b>${i+1}</b><span>Cluster ${CLN(it.ci)}: ${CL[it.ci].title}</span><span class="st${answered(i)?'':' no'}">${answered(i)?'Answered':'Not answered'}${S.fl[i]?' · ⚑ Flagged':''}</span></button>`).join('')}</div>${un?`<div class="warn">You have ${un} question${un>1?'s':''} with no answer.</div>`:''}<div class="bt"><button type="button" class="btn ghost" data-act="back">◀ Back</button><button type="button" class="btn" id="bSubmit">Submit test</button></div><p class="fine">After you submit, you cannot change your answers.</p></div>`;navPaint();window.scrollTo(0,0)}
+function totals(){const per=CL.map((c,ci)=>{let g=0,m=0;ITEMS.forEach((it,i)=>{if(it.ci===ci){g+=pts(i);m+=it.pts}});return{g,m}});return{per,g:per.reduce((s,x)=>s+x.g,0),m:per.reduce((s,x)=>s+x.m,0)}}
+function showDone(){clearTimeout(tmr);S.scr='done';$('#qpos').textContent='Results';const t=totals();
+ $('#app').innerHTML=`<div class="hero"><h2>${S.timeUp?'Time is up. Your answers were submitted.':'Test submitted'}</h2><p style="font-size:1.6em;margin:.2em 0"><b>${t.g} / ${t.m}</b> points · ${Math.round(100*t.g/t.m)}%</p><p class="fine">This is a practice score for a midterm review, not a grade. Most questions are worth 1 point. The “build an argument” questions are worth up to 3.</p>
+ <div class="sum">${CL.map((c,ci)=>FORM.includes(ci)?`<div class="srow"><span>Cluster ${CLN(ci)}: ${c.title}</span><span class="b"><i style="width:${100*t.per[ci].g/t.per[ci].m}%"></i></span><b>${t.per[ci].g}/${t.per[ci].m}</b></div>`:'').join('')}</div>
+ <h3>Your questions</h3><div class="grid">${ITEMS.map((it,i)=>{const p=pts(i);return `<span class="${p===it.pts?'f':p>0?'p':'z'}" title="Question ${i+1}: ${p}/${it.pts}">${i+1}</span>`}).join('')}</div><p class="fine">Green = full points · Yellow = some points · Orange = no points.</p>
+ <div class="bt"><button class="btn" id="bRvw">Review my answers</button><button class="btn" id="bTeach2">Teacher key and item table</button><button class="btn ghost" id="bAgain">Start over</button></div><p class="fine">Nothing is saved. Closing this page clears the answers.</p></div>`;navPaint();window.scrollTo(0,0)}
+function showStart(){S.scr='start';$('#qpos').textContent='';clearTimeout(tmr);
+ $('#app').innerHTML=`<div class="hero"><h2>Semester 1 Midterm Review</h2><p>Each cluster starts with a real-world puzzle. You use models, data, and evidence to explain it.</p>
+ <h3>Choose a mode</h3><div class="ro">${[['practice','Practice: feedback and a quick reteach after each question'],['test','Test day: no feedback until you submit']].map(([m,l])=>`<button type="button" data-mode="${m}" aria-pressed="${S.mode===m}">${l}</button>`).join('')}</div>
+ <h3>Choose your form</h3><div class="ro" id="forms">${FORMS.map((f,k)=>`<button type="button" data-form="${k}" aria-pressed="${k===FIDX}">${f.name}: ${f.topic}</button>`).join('')}</div>
+ <div class="cards"><div><b>What you will do</b>Use models, data, and evidence to explain how cells and living things work and change.</div><div><b>How it works</b>Read the left side. Answer on the right. Stimulus parts change as you go. Use Back and Next any time.</div><div><b>No typing</b>Pick, drop down, drag, click, and order. Build arguments by dragging statements.</div><div><b>Like test day</b>No feedback while you answer. Your score shows after you submit.</div><div><b>Scoring</b>Most questions: 1 point, scored by computer. A multi-part question gets its point only if every part is right. Build-an-argument questions: up to 3 points, 1 each for claim, evidence, and reasoning.</div><div><b>Supports</b>Reading Options, Read Aloud with a highlighted line and speed, tap-a-word definitions, Highlighter, Magnifier, Line Guide, Notepad.</div></div>
+ <div class="bt"><button class="btn" id="bStart">Start</button><button class="btn ghost" id="bRO2">Reading Options</button></div>
+ <p class="fine">MSTEP-style practice built to the structure of the Michigan Department of Education sample items. It is not an official MSTEP test. Your answers are not saved.</p></div>`;$('#nav').innerHTML='';window.scrollTo(0,0)}
+function beginTest(){clearTimeout(tmr);tmr=setTimeout(()=>{if(S.scr==='q'||S.scr==='rev'){S.resp=false;$('#respwin').classList.remove('on');S.timeUp=true;showDone()}},window.__LIMIT_MS||LIMIT_MS);S.timeUp=false;S.locked=false;showQ(0)}
+/* ---------- glossary, hot spots ---------- */
+const GRE=new RegExp('\\b('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
+function glossIn(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest('svg,select,option,.gw,mark,button,caption,th,textarea'))continue;if(GRE.test(n.nodeValue))list.push(n);GRE.lastIndex=0}
+ list.forEach(n=>{const f=document.createDocumentFragment();let last=0,s=n.nodeValue;s.replace(GRE,(m,t,off)=>{const key=Object.keys(GLOSS).find(k=>k.toLowerCase()===t.toLowerCase());if((key==='DNA'||key==='ATP')&&m!==key)return m;f.appendChild(document.createTextNode(s.slice(last,off)));const sp=document.createElement('span');sp.className='gw';sp.dataset.d=GLOSS[key];sp.dataset.t=key;sp.tabIndex=0;sp.textContent=m;f.appendChild(sp);last=off+m.length;return m});f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n)})}
+function afterStim(){glossIn($('#stimc'));applyHL($('#stimc'))}
+function afterPaint(){$$('#qtext,.qx,#qcl').forEach(glossIn);hlRoots().filter(r=>r.id!=='stimc').forEach(applyHL)}
+function markHot(){const it=ITEMS[S.i];$$('[data-hot]').forEach(e=>e.classList.remove('sel'));if(it.t==='hot'&&S.ans[S.i]!==null)$$('[data-hot="'+S.ans[S.i]+'"]').forEach(e=>e.classList.add('sel'))}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-hot],.gw')){e.preventDefault();e.target.click()}});
+/* ---------- highlighter (pointer/touch based; no native selection) ---------- */
+function hlRoots(){return $$('[data-hl]').filter(e=>e.id)}
+function hlKey(root){const it=ITEMS[S.i];return(root.id==='stimc'?'s'+it.ci+'_'+it.p:'i'+S.i)+root.id}
+function textOffset(root,node,off){const r=document.createRange();r.selectNodeContents(root);r.setEnd(node,off);return r.toString().length}
+function wrapAt(root,s,e){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let pos=0,n;const todo=[];while(n=w.nextNode()){const len=n.nodeValue.length,a=Math.max(s,pos),b=Math.min(e,pos+len);if(a<b&&!(n.parentElement&&n.parentElement.closest('svg,select')))todo.push([n,a-pos,b-pos]);pos+=len;if(pos>=e)break}
+ todo.forEach(([n,a,b])=>{try{const r=document.createRange();r.setStart(n,a);r.setEnd(n,b);const m=document.createElement('mark');m.className='hl';r.surroundContents(m)}catch(x){}})}
+function applyHL(root){const h=S.hl[hlKey(root)];if(h)h.forEach(([s,e])=>wrapAt(root,s,e))}
+let hlLast=0,hlStart=null,hlDragT=0;
+function caretAt(x,y){let node,off;try{if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return null;node=p.offsetNode;off=p.offset}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;node=r.startContainer;off=r.startOffset}else return null}catch(e){return null}
+ const root=hlRoots().find(el=>el.contains(node));return root?{root,o:textOffset(root,node,off)}:null}
+function addHL(root,s,e){const t=root.textContent;while(s>0&&/\S/.test(t[s-1]))s--;while(e<t.length&&/\S/.test(t[e]))e++;while(s<e&&/\s/.test(t[s]))s++;if(e<=s)return;const k=hlKey(root);(S.hl[k]=S.hl[k]||[]).push([s,e]);hlLast=Date.now();wrapAt(root,s,e)}
+document.addEventListener('pointerdown',ev=>{hlDragT=0;if(S.tool!=='hi'||ev.button>0)return;hlStart=caretAt(ev.clientX,ev.clientY)});
+document.addEventListener('pointerup',ev=>{if(S.tool!=='hi'||!hlStart)return;const a=hlStart;hlStart=null;if(ev.target.closest&&ev.target.closest('mark.hl'))return;const b=caretAt(ev.clientX,ev.clientY);if(!b||b.root!==a.root)return;const s=Math.min(a.o,b.o),e=Math.max(a.o,b.o);
+ if(s===e){if(a.root.classList.contains('ot'))return;addHL(a.root,s,s+1)}else{hlDragT=Date.now();addHL(a.root,s,e);try{getSelection().removeAllRanges()}catch(x){}}});
+function unHL(m){if(Date.now()-hlLast<600)return;const root=m.closest('[data-hl]');if(!root)return;const s=textOffset(root,m,0),en=s+m.textContent.length,k=hlKey(root);if(S.hl[k])S.hl[k]=S.hl[k].filter(([a,b])=>b<=s||a>=en);
+ if(root.id==='stimc'){const keep=S.hl[k]||[];root.innerHTML=CL[ITEMS[S.i].ci].parts[ITEMS[S.i].p];glossIn(root);applyHL(root)}else paintQ()}
+/* ---------- tools ---------- */
+const MSG={hi:'Highlighter is ON: tap a word, or drag across words. Tap a highlight to remove it. Tap an answer to choose it.',x:'Cross-Off is ON: click an answer to cross it out. Click again to bring it back.',ptr:''};
+function setTool(t){S.tool=t;$('#toolMsg').textContent=MSG[t];document.body.classList.toggle('tool-hi',t==='hi');document.body.classList.toggle('tool-x',t==='x');[['tPtr','ptr'],['tHi','hi'],['tX','x']].forEach(([id,k])=>$('#'+id).setAttribute('aria-pressed',t===k))}
+$('#tPtr').onclick=()=>setTool('ptr');$('#tHi').onclick=()=>setTool(S.tool==='hi'?'ptr':'hi');$('#tX').onclick=()=>setTool(S.tool==='x'?'ptr':'x');
+$('#tBig').onclick=e=>{S.zoom=(S.zoom+1)%3;const z=[1,1.25,1.5][S.zoom];$('#app').style.zoom=z;$('#tBigL').textContent=z===1?'Magnifier':'Magnifier '+z*100+'%';e.currentTarget.setAttribute('aria-pressed',S.zoom>0)};
+$('#tHc').onclick=e=>{const on=document.body.classList.toggle('hc');e.currentTarget.setAttribute('aria-pressed',on)};
+$('#tLine').onclick=e=>{const on=$('#ruler').classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);if(on)$('#ruler').style.top=(innerHeight/2)+'px'};
+$('#tNote').onclick=e=>{const on=$('#np').classList.toggle('on');e.currentTarget.setAttribute('aria-pressed',on);if(on)$('#npt').focus()};$('#npt').oninput=()=>{S.notes[S.i]=$('#npt').value};
+$('#tHelp').onclick=()=>$('#help').classList.add('on');$('#hclose').onclick=()=>$('#help').classList.remove('on');
+$('#tRef').onclick=()=>{if(S.scr!=='q'||S.locked||S.chk[S.i])return;const it=ITEMS[S.i];S.ans[S.i]=fresh(it);S.cross[S.i]=null;S.pick=null;paintQ()};
+addEventListener('mousemove',e=>{if($('#ruler').classList.contains('on'))$('#ruler').style.top=(e.clientY-22)+'px'});
+addEventListener('touchmove',e=>{if($('#ruler').classList.contains('on'))$('#ruler').style.top=(e.touches[0].clientY-22)+'px'},{passive:true});
+/* read aloud: reads line by line, highlights the line, speed control */
+let rTok=0;
+function readBlocks(){return $$('#stim p,#stim li,#stim caption,#stim figcaption,#stim tbody tr,#stim .eq,#qpane .dir,#qtext,#qpane .qx,#qcl,#qpane .ot,#qpane .dzl,#qpane .slot,#qpane .chip,#qpane tbody tr,#qpane .ord .t,#qpane .fbk p')}
+function readFrom(idx){try{speechSynthesis.cancel()}catch(e){}const my=++rTok;const bl=readBlocks();const step=k=>{if(my!==rTok||!S.read)return;$$('.reading').forEach(e=>e.classList.remove('reading'));if(k>=bl.length)return;const el=bl[k];el.classList.add('reading');el.scrollIntoView({block:'nearest'});
+  let txt=el.classList.contains('ot')?(el.previousElementSibling?el.previousElementSibling.textContent+'. ':'')+el.textContent:el.innerText||el.textContent;
+  if(el.id==='qcl'){txt=[...el.childNodes].map(n=>n.nodeType===3?n.nodeValue:n.matches&&n.matches('select')?'blank':'').join(' ')}
+  try{const u=new SpeechSynthesisUtterance(txt.replace(/\s+/g,' '));u.rate=+$('#spd').value;u.onend=()=>step(k+1);u.onerror=()=>step(k+1);speechSynthesis.speak(u)}catch(e){setTimeout(()=>step(k+1),300)}};step(idx)}
+$('#tRead').onclick=e=>{S.read=!S.read;e.currentTarget.setAttribute('aria-pressed',S.read);if(S.read){if(S.scr==='q')readFrom(0)}else{rTok++;try{speechSynthesis.cancel()}catch(x){}$$('.reading').forEach(e=>e.classList.remove('reading'))}};
+$('#spd').onchange=()=>{if(S.read&&S.scr==='q')readFrom(Math.max(0,readBlocks().indexOf(document.querySelector('.reading'))))};
+/* enlarge window (movable by title bar) */
+function openFW(fig){const t=fig.querySelector('.fgh b')?.textContent||'Graphic';const w=document.createElement('div');w.className='fw';w.setAttribute('role','dialog');w.setAttribute('aria-label',t);const body=fig.cloneNode(true);body.querySelectorAll('.enl,.fgh').forEach(x=>x.remove());w.innerHTML=`<div class="tb"><span>${t}</span><button type="button" aria-label="Close enlarged graphic">✕ Close</button></div><div class="bd"></div>`;w.querySelector('.bd').appendChild(body);w.style.left=(60+document.querySelectorAll('.fw').length*30)+'px';w.style.top=(90+document.querySelectorAll('.fw').length*30)+'px';document.body.appendChild(w);w.querySelector('button').onclick=()=>w.remove();
+ const tb=w.querySelector('.tb');let d=null;tb.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;const r=w.getBoundingClientRect();d={x:e.clientX-r.left,y:e.clientY-r.top};tb.setPointerCapture(e.pointerId)});tb.addEventListener('pointermove',e=>{if(d){w.style.left=Math.max(0,e.clientX-d.x)+'px';w.style.top=Math.max(0,e.clientY-d.y)+'px'}});tb.addEventListener('pointerup',()=>d=null);markHot()}
+/* ---------- events ---------- */
+function setOpt(it,n,part){const i=it.n;if(S.tool==='x'){const k=it.t==='two'?i+'_'+part:i;const c=S.cross[k]=S.cross[k]||{};c[n]=!c[n];if(c[n]){if(it.t==='mc'&&S.ans[i]===n)S.ans[i]=null;if(it.t==='multi')S.ans[i]=S.ans[i].filter(x=>x!==n);if(it.t==='two'&&S.ans[i][part]===n)S.ans[i][part]=null}return}
+ if(it.t==='mc')S.ans[i]=n;else if(it.t==='two')S.ans[i][part]=n;else{const a=S.ans[i];if(a.includes(n))S.ans[i]=a.filter(x=>x!==n);else if(a.length<it.n)a.push(n);else $('#toolMsg').textContent='You can choose only '+it.n+'. Click one to unselect it first.'}}
+function place(it,s,c){const a=S.ans[it.n];const prev=a.indexOf(c);if(prev>-1)a[prev]=null;a[s]=c;S.pick=null}
+let dragC=null,dragO=null;
+document.addEventListener('click',ev=>{const t=ev.target;
+ const mk=t.closest('mark.hl');if(mk&&S.tool==='hi'){unHL(mk);return}
+ const gw=t.closest('.gw');if(gw&&S.tool==='ptr'){const r=gw.getBoundingClientRect(),p=$('#defpop');p.innerHTML=`<b>${gw.dataset.t}</b>: ${gw.dataset.d}. <button type="button" id="dsay">🔊</button><button type="button" id="dx">✕</button>`;p.style.left=Math.min(innerWidth-310,Math.max(8,r.left))+'px';p.style.top=Math.min(innerHeight-100,r.bottom+6)+'px';p.classList.add('on');return}
+ if(!t.closest('#defpop'))$('#defpop').classList.remove('on');
+ if(t.id==='dx')return $('#defpop').classList.remove('on');if(t.id==='dsay'){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('#defpop').innerText.replace('🔊✕','')))}catch(e){}return}
+ const enl=t.closest('.enl');if(enl)return openFW(enl.closest('.fg'));
+ const hot=t.closest('[data-hot]');if(hot&&ITEMS[S.i]&&S.scr==='q'&&ITEMS[S.i].t==='hot'&&S.tool!=='x'){S.ans[S.i]=hot.dataset.hot;paintQ();return}
+ const a=t.closest('[data-act]');
+ if(!a){const id=t.id;if(id==='bStart')beginTest();else if(t.dataset.form!==undefined||t.closest('[data-form]')){const b=t.closest('[data-form]');setForm(+b.dataset.form);showStart()}else if(id==='bSubmit')showDone();else if(id==='bDl'){dlPage()}else if(id==='bChk'){S.chk[S.i]=true;S.resp=false;$('#respwin').classList.remove('on');paintQ();const f=$('#fbk');if(f)f.scrollIntoView({block:'nearest'});if(S.read)readFrom(readBlocks().indexOf($('#qtext')))}else if(t.dataset.mode!==undefined){S.mode=t.dataset.mode;showStart()}else if(id==='bRvw'){S.locked=true;S.resp=false;showQ(0)}else if(id==='bWhy'){openPin(()=>{S.rev[S.i]=true;paintQ()})}else if(id==='bAgain'){setForm(FIDX);showStart()}else if(id==='bResp'){S.resp=true;paintResp()}else if(id==='respdone'){S.resp=false;$('#respwin').classList.remove('on');paintQ()}else if(id==='bRO'||id==='bRO2')$('#ro').classList.add('on');else if(id==='roclose')$('#ro').classList.remove('on');else if(id==='bTeach'||id==='bTeach2')openTeach();return}
+ const it=ITEMS[S.i],act=a.dataset.act;
+ if(act==='opt'&&S.tool==='hi'&&Date.now()-hlDragT<500)return;
+ if(act==='opt'){setOpt(it,+a.dataset.n,a.dataset.part!==undefined?+a.dataset.part:undefined);paintQ()}
+ else if(act==='mt'){S.ans[S.i][+a.dataset.r]=+a.dataset.c;paintQ()}
+ else if(act==='up'||act==='dn'){const p=S.ans[S.i].p,k=+a.dataset.pos,j=act==='up'?k-1:k+1;[p[k],p[j]]=[p[j],p[k]];S.ans[S.i].m=true;paintQ()}
+ else if(act==='chip'){const c=+a.dataset.c;S.pick=S.pick===c?null:c;if(S.resp)paintResp();paintQ()}
+ else if(act==='slot'){const s=+a.dataset.s,cur=S.ans[S.i];if(S.pick!==null)place(it,s,S.pick);else if(cur[s]!==null)cur[s]=null;if(S.resp)paintResp();paintQ()}
+ else if(act==='flag'){S.fl[S.i]=!S.fl[S.i];paintQ()}
+ else if(act==='next')go(S.i+1);
+ else if(act==='back'){if(S.scr==='rev')showQ(N-1);else go(S.i-1)}
+ else if(act==='grid'){showQ(+a.dataset.i,true)}
+ else if(act==='review'){if(S.locked)showDone();else showReview()}});
+document.addEventListener('change',ev=>{const s=ev.target.closest('select[data-act=dd]');if(!s)return;S.ans[S.i][+s.dataset.n]=s.value===''?null:+s.value;paintQ()});
+/* drag and drop */
+document.addEventListener('dragstart',ev=>{const c=ev.target.closest('[data-act=chip]'),o=ev.target.closest('[data-act=ordli]');dragC=c?+c.dataset.c:null;dragO=o?+o.dataset.pos:null;try{ev.dataTransfer.setData('text/plain','x');ev.dataTransfer.effectAllowed='move'}catch(e){}});
+document.addEventListener('dragover',ev=>{if(ev.target.closest('[data-act=slot],[data-act=ordli]')){ev.preventDefault();ev.target.closest('[data-act=slot],[data-act=ordli]').classList.add('dragover')}});
+document.addEventListener('dragleave',ev=>{const e=ev.target.closest&&ev.target.closest('.dragover');if(e)e.classList.remove('dragover')});
+document.addEventListener('drop',ev=>{const sl=ev.target.closest('[data-act=slot]'),li=ev.target.closest('[data-act=ordli]'),it=ITEMS[S.i];
+ if(sl&&dragC!==null){ev.preventDefault();place(it,+sl.dataset.s,dragC);dragC=null;if(S.resp)paintResp();paintQ()}
+ else if(li&&dragO!==null){ev.preventDefault();const p=S.ans[S.i].p,to=+li.dataset.pos,[x]=p.splice(dragO,1);p.splice(to,0,x);S.ans[S.i].m=true;dragO=null;paintQ()}});
+/* options, teacher, init */
+$$('#ro .ro').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;
+ if(g.dataset.g==='font')document.body.classList.toggle('fdys',v==='dys');if(g.dataset.g==='size')document.documentElement.style.setProperty('--fs',v+'px');if(g.dataset.g==='sp')document.body.classList.toggle('wide',v==='w');if(g.dataset.g==='bg')['bg1','bg2','bg3','bg4'].forEach((c,n)=>document.body.classList.toggle(c,+v===n+1))}));
+$('#ro').onclick=e=>{if(e.target.id==='ro')$('#ro').classList.remove('on')};$('#help').onclick=e=>{if(e.target.id==='help')$('#help').classList.remove('on')};
+function openPin(cb){S.pinCb=cb;$('#pinin').value='';$('#pinmsg').textContent='';$('#pin').classList.add('on');setTimeout(()=>$('#pinin').focus(),30)}
+function dlPage(){const m=$('#dlmsg');m.textContent='';fetch(location.href.split('#')[0]).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const u=URL.createObjectURL(new Blob([t],{type:'text/html'})),x=document.createElement('a');x.href=u;x.download='index.html';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);m.textContent='Downloaded index.html.'}).catch(()=>{m.textContent='Download works when this page is opened from its web address (for example your GitHub Pages link).'})}
+function openTeach(){S.pinCb=null;if(S.tOK)return showKey();$('#pinin').value='';$('#pinmsg').textContent='';$('#pin').classList.add('on');setTimeout(()=>$('#pinin').focus(),30)}
+function tryPin(){if(hsh($('#pinin').value.trim())===PIN_HASH){$('#pin').classList.remove('on');if(S.pinCb){const f=S.pinCb;S.pinCb=null;f()}else{S.tOK=true;showKey()}}else $('#pinmsg').textContent='That PIN is not correct.'}
+$('#pinok').onclick=tryPin;$('#pinno').onclick=()=>$('#pin').classList.remove('on');$('#pinin').onkeydown=e=>{if(e.key==='Enter')tryPin();if(e.key==='Escape')$('#pin').classList.remove('on')};
+function showKey(){const all=S.scr==='start',KI=all?ALL:ITEMS,tot=KI.reduce((s,x)=>s+x.pts,0),cls=[...new Set(KI.map(x=>x.ci))],fin=S.scr==='done',num=x=>(all?x.gn:x.n)+1,mins=KI.reduce((s,x)=>s+x.min,0)+cls.reduce((s,ci)=>s+CL[ci].parts.length*2,0);
+ $('#keyin').innerHTML=`<h3>Teacher key and item table</h3><p class="fine">${all?'All forms: '+FORMS.map(f=>f.name+' = '+f.topic+' (clusters '+f.cl.map(x=>x+1).join(' and ')+')').join('; ')+'. Choose a form on the start screen to see its key with student scores.':FORMS[FIDX].name+': '+FORMS[FIDX].topic+'.'} ${KI.length} items · ${tot} points · ${all?'each form runs about 27 to 33 minutes':'about '+mins+' minutes'} including stimulus reading (2 min per stimulus part). Every form stops and submits by itself at 45 minutes; students are never shown a time or a clock. MSTEP-style, built to the structure of MDE sample items; not official. “Build an argument” items use the rubric shown.</p><button class="btn" id="kclose">Close</button> <button class="btn ghost" id="bDl">Download this page (index.html)</button> <span class="fine" id="dlmsg" role="status"></span>
+ ${cls.map(ci=>{const c=CL[ci];return `<h4>Cluster ${CLN(ci)}: ${c.title} <span class="fine">· Phenomenon: ${c.phen} · ${c.pe}</span></h4><table class="kt"><thead><tr><th>#</th><th>Type</th><th>DCI</th><th>SEP</th><th>CCC</th><th>Pts</th><th>Min</th><th>Key and scoring</th><th>Assessment claim</th>${fin?'<th>Earned</th>':''}</tr></thead><tbody>${KI.filter(x=>x.ci===ci).map(x=>`<tr><td>${num(x)}</td><td>${TYPE_N[x.t]}</td><td><b>${DCIQ[x.dq][0]}</b> ${DCIQ[x.dq][1]}</td><td>${x.sep} ${SEPN[x.sep]}</td><td>${x.ccc} ${CCCN[x.ccc]}</td><td>${x.pts}</td><td>${x.min}</td><td>${keyText(x)}<br><i>Why:</i> ${x.why}<br><i>Reteach:</i> ${x.re}${x.sample?`<br><i>Sample response:</i> ${x.sample}<br><i>Rubric:</i> ${x.rub}`:''}${x.t==='two'||x.t==='match'||x.t==='dd'?'<br><i>Point only if every part is correct.</i>':''}</td><td>${x.claim}</td>${fin?`<td>${pts(x.n)}/${x.pts}</td>`:''}</tr>`).join('')}</tbody></table>`}).join('')}`;$('#key').classList.add('on')}
+const TYPE_N={mc:'Multiple choice',multi:'Multi-select',dd:'Drop-down',match:'Table match',hot:'Hot spot',two:'Two-part (A/B)',ord:'Order',drag:'Drag and drop',cer:'Constructed (drag and drop)'};
+document.addEventListener('click',e=>{if(e.target.id==='kclose'||e.target.id==='key')$('#key').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){['#key','#ro','#help','#pin'].forEach(s=>$(s).classList.remove('on'));$$('.fw').forEach(x=>x.remove())}});
+showStart();
+</script>
+
+</body>
+</html>
